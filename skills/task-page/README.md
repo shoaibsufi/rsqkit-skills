@@ -190,7 +190,9 @@ Claude will produce a YAML block ready to paste at the top of your page file, co
 - `page_id` — a unique lowercase slug with underscores, checked against the existing page IDs
 - `related_pages` — 2–5 `page_id`s of related RSQKit task pages, chosen using content summaries of every existing page (not just title similarity)
 - `quality_indicators` — indicator slugs (the `abbreviation` field from `quality_indicators.yml`), chosen conservatively
-- `keywords` — 3–8 lowercase search terms
+- `keywords` — 3–12 lowercase search terms
+- `stages` — the lifecycle stages the page helps with, used by the stage filter on the Tasks page
+- `roles` — the roles the page is written for, used by the role filter on the Tasks page
 
 Front matter is standard YAML — one key per line — and is exempt from the one-sentence-per-line rule.
 
@@ -198,6 +200,7 @@ Front matter is standard YAML — one key per line — and is exempt from the on
 
 - `related_pages` — the skill only references pages from its embedded list, but that list is a dated snapshot; check that the IDs exist and consider any pages added since
 - `quality_indicators` — check that the indicators listed are genuinely satisfied by following this page's guidance
+- `stages` and `roles` — these are judgements about who will use the page and when, so check that you agree with them
 - `contributors` — add your name (and any co-authors) as it appears in `_data/CONTRIBUTORS.yml`
 
 The skill does not generate `child_pages` or `search_exclude`. If your page is a parent of other task pages, add `child_pages: [...]` yourself following `pages/tasks/TEMPLATE_task.md` in the RSQKit repository.
@@ -256,6 +259,8 @@ related_pages:
   tasks: [reproducible_software_environments, ci_cd, structuring_software_projects]
 quality_indicators: [software_is_containerized]
 keywords: ["containers", "docker", "apptainer", "reproducibility", "software environments"]
+stages: [design, development, use_evaluation, release, maintenance]
+roles: [researcher_who_codes, research_software_engineer, trainer]
 ---
 
 ## How do you use software containers to make your research software reproducible?
@@ -381,7 +386,7 @@ See the [RSQKit Contribution Guidelines](https://github.com/EVERSE-ResearchSoftw
 Two skills embed snapshots of RSQKit data files, and each snapshot is dated inside the skill:
 
 - `rsqkit-task-page-update-tools` embeds the tools registry from `_data/tool_and_resource_list.yml`.
-- `rsqkit-task-page-metadata` embeds the list of existing task pages (with a one-line content summary of each, used to pick `related_pages`) and the quality indicators from `_data/quality_indicators.yml`.
+- `rsqkit-task-page-metadata` embeds the list of existing task pages (with a one-line content summary of each, used to pick `related_pages`), the quality indicators from `_data/quality_indicators.yml`, and the stage and role ids from `_data/task_filter_categories.yml`.
 
 When those files change in the RSQKit repository, or when new task pages are merged, provide the updated files to Claude and ask it to regenerate the relevant table in the skill. Then rebuild the `.skill` archive as described above and commit both forms. In the meantime, attaching a current copy of the data file to a conversation makes the skill use that instead of its snapshot.
 
