@@ -740,6 +740,8 @@ After integrating sources, verify the page still meets the RSQKit core principle
 | URLs provided by the user | Changing the RSQKit page format (adding a block is allowed only as described in Adding a Block) |
 | Links found on fetched pages (1 level deep, relevant only) | Reproducing external content verbatim at length |
 
+If the page already had tool tags or reference-style links before enrichment, run Part 3 and Part 5 again afterwards, because the new links must also be matched against the tools registry and then converted to reference style.
+
 If no source material meaningfully improves the draft, say so rather than making superficial changes.
 
 ---

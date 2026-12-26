@@ -221,4 +221,5 @@ After integrating sources, verify the page still meets the RSQKit core principle
 
 - This skill is designed to run **after** `rsqkit-task-page` has produced a draft, but can also enrich an existing published task page.
 - Additional passes for **page metadata**, **internal cross-links**, and **resource vetting** are out of scope here and handled separately.
+- If the page already has tool tags or reference-style links, run `rsqkit-task-page-update-tools` and `rsqkit-task-page-ref-style-links` again after enrichment, because the new links must also be matched against the tools registry and then converted to reference style.
 - If no source material meaningfully improves the draft, say so rather than making superficial changes.
