@@ -626,13 +626,13 @@ Report these findings before checking format.
 
 ## Notes on Additional Passes
 
-RSQKit task pages may require additional passes after initial drafting, depending on context. These include:
+This skill produces the page body. Four further passes complete the page, each handled by its own skill, in this order:
 
-- **Page metadata** (frontmatter, tags, category, etc.) — handled separately.
-- **Internal links** (cross-references to other RSQKit pages) — handled separately.
-- **External resource vetting** (checking link quality, currency, and longevity, including Further Reading entries) — may be handled by a separate skill.
-- **Enrichment** (adding content from provided URLs, attachments, or text) — handled by the `rsqkit-task-page-enrich` skill.
+1. **Enrichment** (adding content from provided URLs, attachments, or text) — the `rsqkit-task-page-enrich` skill. Optional; run it only when the user supplies source material.
+2. **Tool tags** (replacing links to registered tools, and tool names written in backticks, with `{% tool "id" %}`) — the `rsqkit-task-page-update-tools` skill.
+3. **Page metadata** (the YAML front matter) — the `rsqkit-task-page-metadata` skill. It writes only the front matter, so it can run at any point after enrichment.
+4. **Reference-style links** (converting the remaining inline links and collecting their URLs at the bottom of the page) — the `rsqkit-task-page-ref-style-links` skill.
 
 When a page has several blocks, tell the user that the metadata pass should check that every RSQKit page linked in the body appears in `related_pages`, and that the keyword list covers each block.
 
-When writing or reviewing, focus on structure, voice, and content quality. Flag where links or metadata will be needed, but do not block on them.
+When writing or reviewing, focus on structure, voice, and content quality. Add links as you write, flag where metadata will be needed, and do not block on the later passes.
