@@ -139,7 +139,7 @@ Example of a list with multi-sentence bullets:
 
 ## Link Formatting
 
-**All links must use simple standard Markdown link syntax — no exceptions:**
+**While drafting, all links must use simple standard Markdown link syntax:**
 
 ```
 [Link text](URL)
@@ -154,6 +154,8 @@ Link text should be descriptive and human-readable: a tool name, a document titl
 - ✗ a link nested inside another link: one URL, one label, one pair of brackets
 
 This rule applies everywhere on the page — Solutions bullets, Considerations, Further Reading entries, and body text. Never expose raw URLs as link text; always use a human-readable label.
+
+Reference-style links are produced later by the `rsqkit-task-page-ref-style-links` skill. Do not write them while drafting, because `rsqkit-task-page-update-tools` matches tools on the URL inside each link. When you review a finished page, reference-style links are correct, so do not report them as a fault. The rules above about link text still apply to them.
 
 ---
 
@@ -577,7 +579,7 @@ Report these findings before checking format.
 
 ## Common Failure Modes to Avoid
 
-- **Malformed links** — always use `[Link text](URL)` and nothing else. No backticks inside link text, no nested links, no raw URLs as link text.
+- **Malformed links** — while drafting, always use `[Link text](URL)` and nothing else. No backticks inside link text, no nested links, no raw URLs as link text.
 - **"Task" used as a heading** — the word "Task" should never appear as a heading; the task question itself is the H2 heading.
 - **"What is X?" headings** — every H2 is a "How do you…" question, including the opening block.
 - **Wrong heading levels** — task questions are H2, Description/Considerations/Solutions are H3, Further Reading is H2. Do not flatten everything to H2 or nest incorrectly.

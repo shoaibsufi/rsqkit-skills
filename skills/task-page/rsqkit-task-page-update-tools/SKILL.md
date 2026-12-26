@@ -174,8 +174,8 @@ Generate the description from what you know about the tool. Flag it clearly as a
 
 ## Important Constraints
 
-- **Do not modify Further Reading links.** The Further Reading section contains links to books, papers, and documentation resources. These should always remain as plain Markdown links — do not replace them with tool tags even if a tool in the registry has the same URL or name. Further Reading is for human-readable references, not tool tags.
-- **Do not modify internal RSQKit page links** (relative links or links to other RSQKit pages).
+- **Do not tool-tag Further Reading links.** The Further Reading section contains links to books, papers, and documentation resources. These must never become tool tags, even if a tool in the registry has the same URL or name. Further Reading is for human-readable references, not tool tags. This rule is only about tool tags: `rsqkit-task-page-ref-style-links` still converts these links to reference style later.
+- **Do not tool-tag internal RSQKit page links** (relative links or links to other RSQKit pages). They are not tools. `rsqkit-task-page-ref-style-links` still converts them to reference style later.
 - **Preserve link context.** When a tool is mentioned multiple times on the page, replace all occurrences, whether linked or backticked.
 - **Do not modify fenced code blocks or inline code that is not a bare tool name.** Commands, flags, paths and code expressions stay as they are.
 - **Do not add tool tags for tools not in the registry** — only suggest YAML entries; never emit `{% tool "id" %}` for an id that does not exist in the registry.

@@ -152,7 +152,7 @@ Example of a list with multi-sentence bullets:
 
 ## Link Formatting (drafting stages)
 
-**During drafting and enrichment, all links must use simple standard Markdown link syntax — no exceptions:**
+**During drafting and enrichment, all links must use simple standard Markdown link syntax:**
 
 ```
 [Link text](URL)
@@ -168,7 +168,7 @@ Link text should be descriptive and human-readable: a tool name, a document titl
 
 This rule applies everywhere on the page — Solutions bullets, Considerations, Further Reading entries, and body text. Never expose raw URLs as link text; always use a human-readable label.
 
-Later pipeline stages transform these inline links (tool tags in Part 3, reference style in Part 5); drafting always starts from clean inline links.
+Later pipeline stages transform these inline links (tool tags in Part 3, reference style in Part 5); drafting always starts from clean inline links. When you review a finished page, reference-style links are correct, so do not report them as a fault. The rules above about link text still apply to them.
 
 ## Concept Inventory
 
@@ -509,7 +509,7 @@ Report these findings before checking format.
 
 ## Common Failure Modes to Avoid
 
-- **Malformed links** — always use `[Link text](URL)` and nothing else. No backticks inside link text, no nested links, no raw URLs as link text.
+- **Malformed links** — during drafting and enrichment, always use `[Link text](URL)` and nothing else. No backticks inside link text, no nested links, no raw URLs as link text.
 - **"Task" used as a heading** — the word "Task" should never appear as a heading; the task question itself is the H2 heading.
 - **"What is X?" headings** — every H2 is a "How do you…" question, including the opening block.
 - **Wrong heading levels** — task questions are H2, Description/Considerations/Solutions are H3, Further Reading is H2. Do not flatten everything to H2 or nest incorrectly.
@@ -849,8 +849,8 @@ When in doubt, err toward leaving the link as-is rather than incorrectly tagging
 
 ## Important Constraints
 
-- **Do not modify Further Reading links.** The Further Reading section contains links to books, papers, and documentation resources. These should always remain as plain Markdown links — do not replace them with tool tags even if a tool in the registry has the same URL or name. Further Reading is for human-readable references, not tool tags.
-- **Do not modify internal RSQKit page links** (relative links or links to other RSQKit pages).
+- **Do not tool-tag Further Reading links.** The Further Reading section contains links to books, papers, and documentation resources. These must never become tool tags, even if a tool in the registry has the same URL or name. Further Reading is for human-readable references, not tool tags. This rule is only about tool tags: Part 5 still converts these links to reference style later.
+- **Do not tool-tag internal RSQKit page links** (relative links or links to other RSQKit pages). They are not tools. Part 5 still converts them to reference style later.
 - **Preserve link context.** When a tool is mentioned multiple times on the page, replace all occurrences, whether linked or backticked.
 - **Do not modify fenced code blocks or inline code that is not a bare tool name.** Commands, flags, paths and code expressions stay as they are.
 - **Do not add tool tags for tools not in the registry** — only suggest YAML entries; never emit `{% tool "id" %}` for an id that does not exist in the registry.
