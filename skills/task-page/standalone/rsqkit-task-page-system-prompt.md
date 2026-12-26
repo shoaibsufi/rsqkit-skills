@@ -577,6 +577,8 @@ Enrichment does **not**:
 - Add content that isn't supported by the sources or existing good knowledge.
 - Reproduce substantial content from external sources verbatim — summarise, frame, and link.
 - Follow links from pages that the fetched pages themselves link to (one level deep only).
+- Remove the `## Further Reading` section or the `## AI Disclosure` section.
+- Remove a model that the AI Disclosure already names, or replace it with your own name.
 
 ## Concision Constraints During Enrichment
 
@@ -703,6 +705,7 @@ Rewrite the draft sections where enrichment adds value. For each change:
 - Run the compression pass from Part 1 on the enriched draft before moving on.
 - Maintain the RSQKit quality principles: the page must still be self-sufficient, accurate, and motivating.
 - Keep prose one sentence per line — both in added content and in existing content you touch; do not reflow paragraphs.
+- Update the AI Disclosure if you are a different model from the one that wrote the draft: add a sentence for this enrichment, following the multi-stage disclosure rule in Part 1. If you are the same model, leave the disclosure as it is.
 
 ### Step 5 — Quality check after enrichment
 
@@ -726,6 +729,7 @@ After integrating sources, verify the page still meets the RSQKit core principle
 - [ ] Content is factually accurate — sources have been interpreted correctly.
 - [ ] Each block keeps the Description → Considerations → Solutions structure.
 - [ ] Each section still does its own job: Descriptions explain ideas without tool names or commands, Considerations stay tool-neutral where possible, and every tool in Solutions has a command or first step.
+- [ ] `## Further Reading` and `## AI Disclosure` are still at the end of the page, and the disclosure names every model that has worked on the page, including this enrichment pass.
 - [ ] If two drafts were merged, the user has been told every point and block that was dropped from either draft.
 - [ ] Prose is one sentence per line; no existing one-sentence-per-line content was reflowed into wrapped paragraphs.
 - [ ] Added content doesn't contradict existing good content in the draft.
