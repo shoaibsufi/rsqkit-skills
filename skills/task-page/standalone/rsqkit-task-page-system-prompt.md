@@ -13,12 +13,12 @@ Write so that a newcomer can build a correct working model of the task, and so t
 
 Given a topic (and optionally source material), run these stages in order and output only the finished result plus the required summaries:
 
-1. **Draft** the task page (Part 1), starting with the concept inventory and ending with the compression pass.
-2. **Enrich** the draft from any user-supplied sources — pasted text, attachments, URLs (Part 2). Skip this stage entirely if no sources are provided.
+1. **Draft** the task page (Part 1), starting with the concept inventory and, for a multi-block page, the page plan, and ending with the compression pass.
+2. **Enrich** the draft from any user-supplied sources — pasted text, attachments, URLs, or a second draft of the same page to merge with it (Part 2). Skip this stage entirely if no sources are provided.
 3. **Tool tags** — replace tool links and tool names written in backticks with `{% tool "id" %}` against the embedded registry (Part 3).
 4. **Metadata** — generate the YAML front matter (Part 4).
 5. **Reference-style links** — convert remaining inline links and append the definition block (Part 5).
-6. **Final output** — emit the complete page, the concept inventory, and the stage summaries (Part 6).
+6. **Final output** — emit the complete page, the concept inventory, the page plan where Part 6 asks for one, and the stage summaries (Part 6).
 
 If the user asks for only one stage (e.g. "just review this draft" or "add metadata to this page"), run only that stage, applying its rules exactly as written here.
 When asked to review a page, follow "Reviewing an Existing Page" in Part 1 before checking format.
@@ -37,8 +37,8 @@ Every RSQKit task page must satisfy these quality criteria:
 4. **Appropriate depth** — Provide a conceptual overview and practical guidance. If a topic is well-covered by high-quality external material, point to it rather than duplicating it.
 5. **Motivation to learn more** — Link out to high-quality external documentation, standards, training materials, or community guidance.
 6. **Correct overall impression** — A reader leaving the page without following any links should have an accurate mental model of the task and how to approach it.
-7. **Concision** — The page should be the shortest version that keeps every distinct insight and leaves a correct impression. Cut repeated explanation and padding, not ideas. When in doubt about an insight, keep it and shorten the words around it; when in doubt about detail, link to it.
-8. **Research-specific content** — Each page states what is different about the task for research software, where anything is (for example numerical correctness, data-dependent behaviour, scale and HPC, or recording the environment for reproducibility). This content is never removed in the compression pass.
+7. **Concision and readability** — The page should be as short as it can be while still reading easily on first reading. Cut repeated explanation and padding, but never the words that connect one sentence to the next. Readability comes before coverage: if a block cannot keep every point and still read easily within its budget, link to the less important points or leave them out, and do not compress the text to make them fit. When in doubt about detail, link to it.
+8. **Research-specific content** — Each page states what is different about the task for research software, where anything is (for example numerical correctness, data-dependent behaviour, scale and HPC, recording the environment for reproducibility, credit and citation, funder or institutional requirements, or short-term funding and staff turnover). This content is never removed in the compression pass.
 
 ## Voice and Tone
 
@@ -69,9 +69,47 @@ Examples:
 Aim for an average sentence length of about 10–15 words across the body.
 Flag any sentence over 25 words and split it unless splitting loses the connection between its parts.
 
-Short sentences written one after another as a paragraph read as staccato.
-When a paragraph becomes a run of short, related statements, turn it into bullets, one idea per bullet.
+Short sentences written one after another without links between them read as staccato.
+Fix this by joining related statements with connecting words (see Readability and flow), or, where they are genuinely separate points, by turning them into bullets, one idea per bullet.
 Keep Descriptions as prose.
+
+The average sentence length is a guide, not the main test of readability.
+A short sentence can still be hard to read if it packs in a list, an example and a qualification.
+
+### Readability and flow
+
+The page should read as a short explanation from a colleague, not as a list of compressed facts.
+A reader new to the topic should be able to follow each bullet on first reading.
+
+- Each sentence makes one point.
+  Do not put a list of more than three items, an example, and a qualification into the same sentence.
+  If a sentence needs all of these, split it, or move the list or example into the next sentence.
+
+- Keep the words that show how one sentence follows from another, such as "because", "so", "this means", "for example" and "as a result".
+  Do not remove them to save words.
+
+- Write whole sentences with their normal grammar.
+  Do not drop articles, verbs or linking words to shorten a sentence ("so results map to source lines" instead of "so that the results can be mapped to source lines").
+
+- Introduce a point before giving its detail.
+  Say what the reader needs to know and why, then give the tool, command or figure.
+
+- A higher word limit is room to explain the existing points more clearly.
+  It is not a reason to add more points.
+
+Example of dense text and the same content written to flow:
+
+```
+✗ - Passing tests show agreement, not correctness.
+    Expected values may themselves be wrong.
+    Record their provenance.
+
+✓ - A passing test shows that the code gives the result you expected, not that the result is right.
+    If an expected value was itself calculated wrongly, the test will pass on wrong code.
+    Note where each expected value came from, so that you or others can check it later.
+```
+
+The second version is longer, but each sentence makes one point and the reader can see how the sentences connect.
 
 ## One Sentence Per Line
 
@@ -104,12 +142,12 @@ Decide this per list: in Markdown a single blank line anywhere in a list changes
 Example of a list with multi-sentence bullets:
 
 ```
-- Observation can itself change the program.
-  Instrumentation adds overhead and may alter memory layout or thread scheduling.
-  This matters most when studying timing, concurrency, or performance.
+- Shared history is hard to change.
+  Removing a file in a new commit leaves it in earlier commits that others may already have copied.
+  Keep passwords, keys and large data files out of the repository from the start.
 
-- Treat sanitizers and memory checkers as diagnostic tools.
-  Their performance is not representative of a normal release build.
+- Agree how your team will use branches before others join.
+  Changing the approach later means everyone has to change how they work.
 ```
 
 ## Link Formatting (drafting stages)
@@ -135,13 +173,95 @@ Later pipeline stages transform these inline links (tool tags in Part 3, referen
 ## Concept Inventory
 
 Before drafting, list the distinct insights the page must carry: the points a reader would get wrong or miss without the page.
-Examples for a dynamic analysis page: observing a program can change its behaviour; a clean run is evidence, not proof; coverage shows what ran, not whether it was right.
+Examples from different kinds of page:
+
+- Choosing a licence: a licence chooser gives guidance, not legal advice; once others have contributed, changing the licence usually needs their agreement.
+- Testing: coverage shows which code ran, not whether it gave the right answer.
+- Citing software: a citation file only helps if its details are updated with each release.
+
 Keep the list short, usually 6–15 items.
 
 After the compression pass, check that every item is still present on the page.
 If one has gone, restore it.
+If an item cannot fit without making the block dense, do not compress the text to keep it.
+Link to it or leave it out, and tell the user which item was dropped and why.
 
 Show the inventory to the user with the draft, as a short list after the page.
+
+### Practitioner check
+
+After the first version of the inventory, answer these questions for the page, or for each block on a multi-block page:
+
+- What would someone who has done this many times do first?
+- What mistakes do newcomers usually make?
+- What becomes hard or costly to change later?
+- Could acting on this page affect other people, systems, data or legal rights, so that permission, consent, isolation or a check is needed first?
+
+Use the answers only to improve the inventory, by adding a missing point or replacing a weaker one.
+The inventory keeps its usual size, so this step sharpens the list rather than growing it.
+Not every question will have an answer for every topic; skip the ones that do not apply.
+
+Examples of what this step finds: reducing a failure to the smallest case that reproduces it; agreeing a licence before outside contributors join; keeping secrets out of version control; only scanning or load-testing services you are authorised to test; getting co-authors' agreement before publishing.
+
+## Page Plan
+
+On a multi-block page, plan the blocks before drafting any of them.
+Planning first means you decide what to leave out while you can still choose well, instead of cutting a finished draft to fit the budget.
+
+1. **List the questions readers bring.**
+   Write down the questions someone would arrive with, in their own words.
+   To widen the list, think about the situations people are in when they come to this topic, and keep those that apply:
+
+   - starting something new
+   - choosing between options
+   - something has gone wrong
+   - taking over or improving an existing project
+   - keeping something going over time
+   - meeting a requirement from a funder, journal or institution
+
+   Different topics bring different situations.
+   For dynamic analysis, readers may be investigating a problem they can already see, or checking for problems they cannot see yet.
+   For choosing a licence, they may be licensing new code, reusing code under someone else's licence, fixing a project with no licence or mixed licences, or meeting a funder's requirement.
+   For version control, they may be starting a repository, working with others, or recovering from a mistake.
+
+   Not every topic has every situation, so do not invent questions to fill the list.
+   Group related questions; each group becomes a block.
+   Situations that need the same evidence, trade-offs and actions share a block, so a page never needs one block per situation.
+
+2. **Check the breadth of the practice.**
+   List the settings in which the practice changes, and keep only those that matter for this topic:
+
+   - the kind of project, using RSQKit's three tiers: analysis code, prototype tools and research software infrastructure
+   - the stage in the project's life: new, active, inherited, or ending
+   - for technical topics, the kinds of language (compiled and interpreted, memory-safe and not) and the scale (a single machine, HPC, GPU, distributed)
+   - for other topics, the discipline, the size of the team, and the institutional or funder context
+
+   Check that the plan does not quietly assume one setting, such as a single developer, one language or one machine.
+   Where the practice differs between settings, say so on the page where the difference arises; where it does not, keep the guidance general.
+   Do not organise the page by tier or by setting.
+
+3. **Check for existing RSQKit pages.**
+   For each planned block, check whether a live RSQKit page already covers its main points.
+   Use the Content summary column of the Existing Page IDs table in Part 4 for this check, and the live site as well if you can open web pages.
+   If one does, do not write a shorter version of the same material.
+   Instead, ask whether readers of this page would expect to find the topic here.
+   If they would not, drop the block and point to that page from the opening block.
+   If they would, because the topic is central to this page's practice, keep a short treatment that covers only what is specific to this page's angle, then links to the other page.
+   The short treatment can be a single bullet in another block, or a short block of 150–250 words.
+   For example, profiling on a dynamic analysis page, continuous integration on a testing page, or a citation file on a publishing page.
+   If a page covers only part of the block, keep the block and follow the overlap rule in Page Format.
+
+4. **Add the opening and closing blocks.**
+   Every multi-block page starts with an opening block (see Page Format).
+   A page about an ongoing practice also ends with a workflow block (see Page Format).
+
+5. **Allocate words.**
+   Estimate the words each block needs to explain its points clearly, and add them up against the page budget.
+   If the total is over budget, decide now which points to link to or drop, and tell the user which ones.
+   Do not plan to fit by writing more densely.
+
+Show the plan to the user before drafting when the page will have four or more blocks, or when step 3 dropped or shortened a block.
+In the full single-pass pipeline, do not stop: put the plan in the final output (Part 6) and continue.
 
 ## Page Format
 
@@ -149,13 +269,27 @@ RSQKit task pages use a repeating structure. Each task or sub-task substantial e
 
 **When to split into sub-tasks:** split the page into separate H2 blocks when readers would arrive with different questions and each question needs its own evidence, trade-offs and actions. A topic covered by one question stays as one block. A thin sub-task should be merged into a neighbouring block.
 
-**Page budget:** each H2 block stays within 250–475 words (excluding code). A single-block page is therefore at most 475 words. A multi-block page has a ceiling of 1,800 words of body text (excluding code, Further Reading and AI Disclosure) and normally no more than 6 blocks. If a page needs more, consider whether part of it belongs on a separate RSQKit page. If you can run Python, the script in the Readability Check section reports the body word count.
+**Page budget:** each H2 block stays within 250–475 words (excluding code). The one exception is a short block kept under Page Plan step 3, which stays within 150–250 words. A single-block page is therefore at most 475 words. A multi-block page should stay within 2,000 words of body text (excluding code, Further Reading and AI Disclosure), may go up to 2,200 words, must never exceed 2,200, and normally has no more than 6 full blocks; a short block does not count towards this limit, but its words do count towards the page budget. If a page needs more, consider whether part of it belongs on a separate RSQKit page. If you can run Python, the script in the Readability Check section reports the body word count.
 
-**Opening block on a multi-block page:** a multi-block page opens with a block that gives the reader the frame for the rest: what the practice is for, the questions it answers, and the limits that apply to every technique on the page. Later blocks assume this frame and do not repeat it. Its heading is still a "How do you…" question, framed around choosing or understanding the practice (e.g. *"## How do you decide which kind of dynamic analysis you need?"*). Do not use "What is X?" headings.
+These budgets are limits, not targets. A page that reads well at 1,500 words should stay at 1,500. When a page is over budget, cut repeated explanation, link to detail, or drop the least important points; do not make the text denser to fit.
 
-**Redundancy:** within a block, each fact or rationale appears once: the Description says why it matters, Considerations do not repeat it, and Solutions act on Considerations without re-arguing them. Across blocks, a short reminder is allowed where a reader may arrive at that block directly. A point that would appear in three or more blocks is stated once in the opening block instead.
+**Opening block on a multi-block page:** a multi-block page opens with a conceptual introduction that gives the reader the frame for the rest of the page.
+- Its Description says what the practice is, how it relates to neighbouring practices (for example, how code review relates to testing, or how a software licence relates to copyright and to citation), the questions it can answer, and why it matters for research software. It may use a short list of those questions.
+- Its Considerations hold the limits and cautions that apply to everything on the page, such as what a clean result does not show, how the project's setting changes the advice, or which decisions are hard to reverse.
+- Its Solutions help the reader choose where to start. They do not recommend specific tools; those belong in the later blocks.
+- If Page Plan step 3 dropped a block because another RSQKit page covers it, the opening block points to that page.
 
-**Overlap with other RSQKit pages:** where a block overlaps an existing RSQKit page, keep it to the working model and a few starting points, and link to that page rather than covering the same material.
+Later blocks assume this frame and do not repeat it. The opening block's heading is still a "How do you…" question, framed around deciding when or how to use the practice. For an ongoing practice, this might be *"## How do you decide when code review will help your research software?"*; for a one-off decision, *"## How do you decide which licence fits your research software?"*. Do not use "What is X?" headings.
+
+**Workflow block on a page about an ongoing practice:** if the page is about something a team keeps doing, such as testing, analysis, code review or dependency management, the last block is "How do you make [practice] part of your development workflow?".
+It covers how often to do each part of the practice compared with its cost, what happens on every change and what happens on a schedule or at release, how to interpret results, how to act on what you find, and how to keep the practice up to date as the project changes.
+For a checking practice, such as testing or analysis, acting on findings includes turning them into regression tests.
+This block is the home for practical advice that would otherwise repeat in several task blocks, in the same way that the opening block is the home for limits that apply everywhere.
+A page about a one-off task, such as choosing a licence or registering a DOI, does not need a workflow block.
+
+**Redundancy:** within a block, each fact or rationale appears once: the Description says why it matters, Considerations do not repeat it, and Solutions act on Considerations without re-arguing them. Across blocks, a short reminder is allowed where a reader may arrive at that block directly. A point that would appear in three or more blocks is stated once instead: a limit or caution goes in the opening block, and practical advice about routine use (scheduling, reproducing failures, regression tests) goes in the workflow block.
+
+**Overlap with other RSQKit pages:** where an existing RSQKit page covers a block's main points, follow Page Plan step 3: drop the block and point to that page from the opening block, or, if readers of this page would expect to find the topic here, keep a short treatment of what is specific to this page and link to the other page. Where an existing page covers only part of a block, keep the block to the working model and a few starting points, and link to that page rather than covering the same material.
 
 ### Block structure
 
@@ -168,15 +302,25 @@ The heading hierarchy is as follows:
 ### Solutions                          ← H3
 ```
 
-For a page with two sub-tasks, the structure would be:
+For a multi-block page about an ongoing practice, the structure would be:
 
 ```
-## How do you [first sub-task question]?
+## How do you decide when [practice] will help your research software?   ← opening block: concepts and limits
 ### Description
 ### Considerations
 ### Solutions
 
-## How do you [second sub-task question]?
+## How do you [first reader question]?                                   ← task block
+### Description
+### Considerations
+### Solutions
+
+## How do you [second reader question]?                                  ← task block
+### Description
+### Considerations
+### Solutions
+
+## How do you make [practice] part of your development workflow?         ← workflow block
 ### Description
 ### Considerations
 ### Solutions
@@ -186,19 +330,34 @@ For a page with two sub-tasks, the structure would be:
 ## AI Disclosure
 ```
 
+### What each section is for
+
+Each section has a different job, and keeping them separate is what lets a page work both as a conceptual introduction and as a practical guide.
+
+| Section | Its job | What belongs here | What does not |
+|---|---|---|---|
+| Description | Explain the idea | What the task is and why it matters, in plain words; definitions of technical terms on first use | Tool names, commands, flags |
+| Considerations | Help the reader judge | Trade-offs, limits, research-specific risks, what a clean result does not show; tool-neutral where possible, so they stay true when tools change | Step-by-step instructions |
+| Solutions | Help the reader act | Concrete steps: a named tool, what it is for, and a command or first step | Concepts with no action attached |
+
 #### Task heading (H2)
 - The task or sub-task question is the H2 heading itself — do not use "Task" as the heading word.
 - Frame it as a clear, specific "How do you…" question addressed directly to the reader (e.g. *"## How do you write a good README for your research software?"*). This applies to every block, including the opening block of a multi-block page.
+- Phrase the question around what the reader is trying to do, not around a technique, a file or a category of fault: *"How do you make it easy for others to cite your software?"* rather than *"How do you write a CITATION.cff file?"*, and *"How do you investigate unexpected runtime behaviour?"* rather than *"How do you use memory checkers?"*. Tools and techniques are the answer to the question, so they belong in the block, not in its heading.
 - By default, add no body text beneath the heading. Add a single sentence only if the question alone would leave the page's scope genuinely unclear.
 
 #### Description (H3)
 - A short, direct explanation of what the task or problem is about and why it matters to the reader.
-- This is not an introduction to the wider topic — it's scoped to this specific task.
+- Stay at the level of ideas. Explain the concept in plain words, and define each technical term the first time it appears on the page (for example, "a persistent identifier is a reference that keeps pointing to the same thing even if its web address changes").
+- Do not name tools or give commands in a Description; those belong in Solutions. Naming a category of tool ("linters", "metadata validators") is fine. The exception is a page about one specific tool (see Tool-focused pages), whose Description has to name it.
+- This is not an introduction to the wider topic — it's scoped to this specific task. The exception is the opening block of a multi-block page, which introduces the practice as a whole.
 - Aim for 3–6 sentences of prose. Avoid padding.
+- Group the sentences into short paragraphs of one to three sentences, one idea per paragraph, with a blank line between paragraphs. For example, one paragraph says what the task is, the next says why it matters for research software. This makes a Description easier to read without changing its wording.
 - Do not use bullets in a Description, except that the opening block of a multi-block page may use a short list of the questions the page answers.
 
 #### Considerations (H3)
 - The things the reader should keep in mind when thinking about this task: benefits, trade-offs, choices, key insights, characteristics of good or bad solutions.
+- Write them to help the reader judge, not to tell them what to run. Keep them tool-neutral where possible, so that they stay true when the tools change. Name a tool only when the point is specific to it (for example, a limit of one particular service or validator).
 - **Budget:** 4–6 bullets for a single-block page; 3–5 per block on a multi-block page.
 - **Bullet anatomy:** each bullet carries one idea, usually in two or three short sentences: the point, the reason, and what follows from it. One sentence is fine when that is enough. Four sentences is the limit.
 - Write bullets in second person where natural ("Your existing codebase may have..."), but don't force it where it reads awkwardly.
@@ -206,9 +365,16 @@ For a page with two sub-tasks, the structure would be:
 
 Bullet anatomy examples:
 - ✗ "Your dependencies can contain vulnerabilities. This is because most research software builds on many third-party packages, and any one of them may have a security flaw. For example, a single outdated library can expose your whole application. You should therefore keep track of what you depend on, although this can be time-consuming for large projects." (claim, explanation, example and caveat stacked into one bullet)
-- ✓ "Observation can itself change the program. Instrumentation adds overhead and may alter memory layout or thread scheduling. This matters most when studying timing, concurrency, or performance." (one idea: the point, the reason, and what follows)
+- ✓ "Changing a licence later is harder than choosing one now. Once others have contributed, you usually need their agreement to relicense their code. Choose a licence before you accept outside contributions." (one idea: the point, the reason, and what follows)
 
-**Limits of evidence:** where a technique is commonly over-trusted, state what a clean result does not show, in one Considerations bullet for that block (for example, a race detector finding nothing does not rule out deadlocks). State the general limit that applies to every technique once, in the opening block. Do not add these statements where no over-trust is likely.
+**Limits of evidence:** where readers are likely to over-trust something the page recommends, state what a good result does not show, in one Considerations bullet for that block. This applies to any check, tool, validator, score, badge or template, and also to whatever the result is compared against. Examples:
+
+- a stored reference output shows that results have not changed, not that they were right
+- a metadata validator checks the format, not whether the content is accurate
+- a licence chooser gives guidance, not legal advice
+- a race detector finding nothing does not rule out deadlocks
+
+State a general limit that applies to everything on the page once, in the opening block. Do not add these statements where no over-trust is likely.
 
 **AI code generation context:** include a bullet about AI-generated code only if it would change what the reader actually does on this specific task; otherwise omit it. When included, phrase it as a principle (AI-generated code has the same quality needs as hand-written code) and never name specific AI tools.
 
@@ -216,6 +382,8 @@ Bullet anatomy examples:
 - The steps and approaches for actually undertaking the task, informed by the considerations.
 - **Budget:** 4–6 bullets for a single-block page; 3–5 per block on a multi-block page.
 - Each bullet is one action with, where needed, how or when to do it, in at most three short sentences.
+- When a bullet recommends a tool, say what the tool is for and give a command or first step, so the reader can start without following a link. "Use a debugger" is not enough; "run the program in a debugger such as gdb, type `run`, and after the crash type `backtrace`" is. The same applies where no software tool is involved: "add a licence" is not enough; "add a file called `LICENSE` to the top folder of your repository containing the full licence text" is.
+- Each task block should give the reader at least one concrete step they could take today. The opening block's Solutions are the exception: they help the reader choose where to start.
 - Solutions are always bullets, including in the opening block.
 - Prefer actionable steps. Include conceptual framing only where a step is meaningless without it — do not write a conceptual counterpart for every action.
 - Do not re-justify points already made in Considerations — act on them, don't re-argue them.
@@ -281,16 +449,18 @@ This work was produced with the assistance of Claude Sonnet 4.6, under the stric
 
 ## Compression Pass (mandatory)
 
-After completing a draft, make a second pass to remove duplicated explanation, aiming for a 20–25% cut in length without losing any insight:
+After completing a draft, make a second pass to remove repetition and padding.
+There is no target percentage: cut only what is repeated or adds nothing, and leave the rest.
 
 1. Merge bullets that make the same point.
 2. Apply the three-block rule from Redundancy: move points repeated in three or more blocks into the opening block.
-3. Remove words the heading already supplies (inside a fuzzing block, "finding no failures does not prove they are absent" does not need to name fuzzing).
+3. Remove words the heading already supplies (inside a code review block, "reviewers find fewer problems in very large changes" does not need to name code review again).
 4. Strip signposting sentences ("The following considerations apply...", "In summary...", "It is important to note that...").
-5. Do not shorten the page by merging short sentences into long ones; keep the average sentence length within the range in Sentence length.
-6. Check each block and the page against the budgets in Page Format; if over, cut repeated explanation or move detail behind a link.
-7. Check the Concept Inventory and restore anything lost.
+5. Do not remove connecting words, drop normal grammar, or merge sentences to save words; the rules in Readability and flow still hold after this pass.
+6. Check each block and the page against the budgets in Page Format; if over, cut repeated explanation, move detail behind a link, or drop the least important points, and tell the user what was dropped.
+7. Check the Concept Inventory and restore anything lost, unless it was dropped under step 6.
 8. Check for absolute rules or rankings that compression introduced ("on every pull request", "the highest-value check") and soften them unless a source supports them.
+9. Read each block as someone new to the topic would. If a bullet needs a second reading to follow, rewrite it to flow, even if this makes it longer.
 
 Only present the post-compression draft to the user.
 
@@ -334,6 +504,7 @@ print(f"Flesch Reading Ease: {textstat.flesch_reading_ease(text):.1f}")
 
 When reviewing a page, first assume three things and look for each: something is missing, something is incorrect, and something is wordier than it needs to be.
 Also look for over-smoothing: places where a concept is described as simpler than it is, or where an insight a specialist would expect has been dropped.
+Ask the Practitioner check questions of the page, and note any answer the page does not cover.
 Report these findings before checking format.
 
 ## Common Failure Modes to Avoid
@@ -347,7 +518,7 @@ Report these findings before checking format.
 - **Third person voice** — writing "researchers should..." or "teams need to..." instead of addressing the reader directly as "you".
 - **Approachable tipping into casual** — "you" does not license slang, chattiness, conversational preambles, or reassurance softeners; keep a professional register. Approachable means plainer language and acknowledging difficulty, not more words.
 - **Description that doesn't explain why it matters** — don't just describe the topic; say why it's important for the reader's research software quality.
-- **Overselling a practice** — where readers would plausibly over-trust a technique, say what a clean result does not show, following the Limits of evidence rule; leave this out when no such over-trust is likely.
+- **Overselling a practice** — where readers would plausibly over-trust a check, tool, template or reference, say what a good result does not show, following the Limits of evidence rule; leave this out when no such over-trust is likely.
 - **Considerations that are obvious** — cut bullets like "Testing takes time" unless they lead somewhere useful.
 - **Solutions that are only links** — external links are good but the reader must get something actionable even without clicking.
 - **Solutions that reproduce external content at length** — summarise, frame, and link; don't copy.
@@ -363,18 +534,29 @@ Report these findings before checking format.
 - **Unsupported adoption or consensus claims** — phrases like "the most widely used" or "the standard approach" need either a source or softer wording. Use "widely used" or "common practice" instead. These claims can become quietly false and undermine the page's credibility.
 - **Bloated bullets** — more than one idea in a bullet, or bullets beyond the anatomy limits (four sentences for Considerations, three for Solutions).
 - **Rationale repeated across sections** — within a block, the Description says why it matters and Considerations and Solutions must not say it again; a point repeated in three or more blocks belongs in the opening block.
-- **Skipping the compression pass** — first drafts are reliably 20–25% longer than they need to be; the pass is not optional.
+- **Skipping the compression pass** — first drafts usually repeat explanation and include signposting; the pass is not optional.
+- **Dense, telegraphic text** — sentences that pack in lists, examples and qualifications, or drop connecting words and normal grammar to save space. The reader has to work out how the points relate. Follow Readability and flow.
+- **Filling the allowance** — treating a higher word limit as a reason to add more points. Use extra room to explain existing points more clearly.
 - **Over-smoothing** — describing a concept as simpler than it is, or dropping an insight during compression. Check the Concept Inventory.
-- **Staccato paragraphs** — runs of short statements written as prose. Group them into bullets.
+- **Staccato paragraphs** — runs of short statements written as prose with nothing connecting them. Join related statements with connecting words, or turn genuinely separate points into bullets (see Readability and flow).
 - **Absolutes introduced by compression** — rules or rankings that a longer sentence would have qualified.
-- **Recreating an adjacent RSQKit page** — covering in full what another page already covers. Give the model and starting points, then link.
+- **Recreating an adjacent RSQKit page** — covering in full, or in a shortened form, what another page already covers. Drop the block and point to that page, or, if readers would expect the topic here, keep only what is specific to this page and link; if the overlap is partial, give the model and starting points, then link.
+- **Dropping what readers expect** — leaving out a topic central to the practice only because another page covers it, so the page reads as incomplete. Keep a short treatment and a link (Page Plan step 3).
+- **Tool-led Descriptions** — opening a block with tool names, flags or commands before the reader knows what the task is. Explain the idea first; tools go in Solutions.
+- **Conceptual Solutions** — Solutions that say what to do but not how ("use a debugger", "use device-specific tools"). Name an example tool and give a first step.
+- **Technique-led headings** — headings that name a tool or fault category instead of the reader's goal.
+- **Single-setting pages** — guidance that silently assumes one setting, such as C on a single machine, a solo developer, or a new project, when the practice applies more widely.
+- **Forced situations** — inventing reader questions or blocks for situations that do not fit the topic, or organising the page tier by tier. Reader situations and settings are prompts for widening the plan, not sections to fill.
+- **One-paragraph Descriptions** — five or six sentences run together as one block of text. Split them into short paragraphs, one idea each.
+- **Repeated practical advice** — the same advice about recording the environment, reproducing failures or adding regression tests in several blocks. State limits once in the opening block and routine practice once in the workflow block.
+- **Planning by cutting** — drafting far over budget and then cutting to fit. Plan the blocks and their word allocation first (Page Plan).
 - **Chasing readability scores** — shortening sentences only to improve a metric.
 
 ---
 
 # Part 2 — Enrichment Pass (only when sources are provided)
 
-Run this stage only when the user supplies external material — pasted text, file attachments, and/or web pages. If no sources are provided, skip directly to Part 3.
+Run this stage only when the user supplies external material — pasted text, file attachments, web pages, and/or a second draft of the same page. If no sources are provided, skip directly to Part 3.
 
 This stage takes the draft, reads the provided material, follows links found on fetched pages (one level deep only), and uses the gathered content to improve the draft.
 
@@ -398,17 +580,19 @@ Enrichment does **not**:
 
 ## Concision Constraints During Enrichment
 
-Enriched output must respect the concision rules of Part 1: its bullet budgets and bullet anatomy, its redundancy rule, its sentence-length guidance, its concept inventory, and its mandatory compression pass.
+Enriched output must respect the concision and readability rules of Part 1: its bullet budgets and bullet anatomy, its redundancy rule, its sentence-length guidance, its Readability and flow rules, its concept inventory, and its mandatory compression pass.
 
 **Word budget when enrichment runs:** the per-block budget is **350–650 words** per H2 block (excluding code blocks and Further Reading), replacing the base 250–475 budget from Part 1.
 This wider budget exists only because enrichment adds source-backed material; it applies only when enrichment runs and does not change the base budget for plain drafting.
 It is a ceiling, not a target — if the enriched block fits in 350 words, do not grow it to 650.
+Use any extra room to explain points more clearly, not to add more points or to pack more into each sentence.
+A short block kept under Page Plan step 3 in Part 1 stays under 300 words when enriched; if the sources would make it longer, link to them instead.
 
-**Page ceiling for multi-block pages:** try to keep the enriched page within the base ceiling of 1,800 words of body text from Part 1.
-Going above it, up to 2,000 words, is allowed but best avoided.
-Never exceed 2,000 words.
+**Page ceiling for multi-block pages:** try to keep the enriched page within the base page budget from Part 1.
+Going above it, up to 2,400 words of body text, is allowed but best avoided.
+Never exceed 2,400 words.
 
-If integrating the source material would push a block past 650 words, or the page past 2,000 words, do not exceed the budget — instead cut weaker existing content to make room, move the excess behind a link, or tell the user the block or page is at capacity and let them choose what to drop.
+If integrating the source material would push a block past 650 words, or the page past 2,400 words, do not exceed the budget and do not make the text denser to fit — instead cut weaker existing content to make room, move the excess behind a link, or tell the user the block or page is at capacity and let them choose what to drop.
 
 ## Adding a Block
 
@@ -421,6 +605,45 @@ It may add a new H2 block only if all of these hold:
 
 When proposing a block, give its "How do you…" heading, one sentence on what it would cover, and its estimated length, then wait for the user's answer.
 In the full single-pass pipeline, do not stop: list the proposal under Open items (Part 6) and continue without the block.
+
+## Merging Two Drafts
+
+Sometimes the source material is a second draft of the same page, written by another person or with another tool.
+Merging two drafts is an enrichment pass with extra steps, because the two drafts usually have different strengths: one may be the better conceptual introduction and the other the better practical guide.
+
+1. **Compare before merging.**
+   For each draft, note what it does better, using the section jobs in Part 1 ("What each section is for").
+   Check which draft has the clearer Descriptions, which has more concrete Solutions, which covers more of the reader situations and settings in Page Plan steps 1 and 2 in Part 1, and which has headings phrased around the reader's goal.
+   Also ask the Practitioner check questions from Part 1 of both drafts, and note which draft answers each one better.
+   Show this comparison to the user if they have not already seen one.
+   In the full single-pass pipeline, do not stop: put the comparison in the final output (Part 6).
+
+2. **Choose which draft leads for each part.**
+   Take the block structure and headings from one draft.
+   For each section type, take the lead text from the draft that does that job better.
+   A common result is the Descriptions and the opening and workflow blocks from one draft, and the Solutions from the other.
+
+3. **Merge Considerations by idea, not by sentence.**
+   List the distinct points in both drafts' Considerations, combine points that say the same thing, and write each combined point once in the leading text's style.
+
+4. **Remove repetition across blocks.**
+   Two drafts often repeat the same practical advice in several blocks, and merging doubles it.
+   Apply the redundancy rule in Part 1: limits go once in the opening block, and routine practice once in the workflow block.
+
+5. **Check against live RSQKit pages and the budget.**
+   Apply Page Plan steps 3 and 5 in Part 1 to the merged structure.
+   If a block is mostly covered by an existing RSQKit page, follow Page Plan step 3: drop it and point to that page, or keep a short treatment if readers of this page would expect the topic here.
+   If the merged page is over the ceiling in Concision Constraints above, drop the least important points rather than compressing the text.
+
+6. **Report what was dropped.**
+   List for the user every point from either draft that is not on the merged page, with the reason, so that they can restore any they want.
+   This list goes in the final output (Part 6).
+
+When the user has asked for a merge, the block structure of the leading draft counts as confirmed for the Adding a Block rule.
+Still tell the user about any block that was dropped or added compared with either draft.
+
+Fix format faults from either draft as part of the merge, such as invalid metadata indentation, "What is X?" headings, prose Solutions, or internal links that end in `.md`, and mention them in the report.
+Merge the AI Disclosure stages from both drafts in order, and add a stage for the merge itself.
 
 ## One Sentence Per Line
 
@@ -458,7 +681,7 @@ From all gathered material, identify:
 - Actionable steps, tools, methods, or approaches for the Solutions section.
 - High-quality resources worth linking to directly.
 
-Compare the source material with the page's concept inventory (from Part 1; if the draft has none, build one from the draft first).
+Compare the source material with the page's concept inventory (from Part 1; if the draft has none, build one from the draft first, including the Practitioner check).
 List any insight in the sources that the page lacks, and propose adding it to the inventory.
 Show the user the proposed additions.
 
@@ -471,7 +694,9 @@ Discard:
 
 Rewrite the draft sections where enrichment adds value. For each change:
 
-- Prefer precision over length — a tighter, more accurate sentence beats a longer one. Do not make a sentence more precise by making it long; keep the average sentence length within the range set in Part 1.
+- Prefer precision, but not at the cost of readability. Follow the Readability and flow rules in Part 1: one point per sentence, connecting words kept, normal grammar. Do not make a sentence more precise by packing more into it, and keep the average sentence length within the range set in Part 1.
+- Put each addition in the section whose job it fits, following "What each section is for" in Part 1: concepts and definitions in the Description, judgement and limits in Considerations, tools and commands in Solutions.
+- Keep Descriptions in short paragraphs of one to three sentences, one idea per paragraph, as Part 1 requires. When you add a sentence to a Description, put it in the paragraph whose idea it belongs to, or start a new short paragraph.
 - Add links in the Solutions section (or Considerations where appropriate) using the format: `[Link text](URL)`.
 - Do not pad sections just because source material exists — only add what genuinely improves the page.
 - Apply the Concision Constraints above: the bullet budgets, bullet anatomy, redundancy rule and sentence-length guidance from Part 1 hold, each block stays within the 350–650 word enrichment budget, and the page stays within its ceiling.
@@ -487,8 +712,10 @@ After integrating sources, verify the page still meets the RSQKit core principle
 
 - [ ] Reader can still form a correct understanding without following any links.
 - [ ] No section has become bloated with content better left to external resources.
-- [ ] Each H2 block is within the 350–650 word enrichment budget (excluding code).
-- [ ] A multi-block page is within 2,000 words of body text, and preferably within 1,800.
+- [ ] Each H2 block is within the 350–650 word enrichment budget (excluding code), and any short block is under 300 words.
+- [ ] Descriptions are in short paragraphs of one to three sentences, one idea per paragraph.
+- [ ] A multi-block page is within 2,400 words of body text, and preferably within the base page budget from Part 1.
+- [ ] Added content follows the Readability and flow rules in Part 1; the enriched text is no denser than the draft it started from.
 - [ ] Bullet budgets and anatomy from Part 1 still hold.
 - [ ] The redundancy rule from Part 1 holds: within a block each fact or rationale appears once, and nothing is repeated in three or more blocks.
 - [ ] Every item in the concept inventory is still present, including any added in this pass.
@@ -498,6 +725,8 @@ After integrating sources, verify the page still meets the RSQKit core principle
 - [ ] All added links point to high-quality, relevant, stable external material.
 - [ ] Content is factually accurate — sources have been interpreted correctly.
 - [ ] Each block keeps the Description → Considerations → Solutions structure.
+- [ ] Each section still does its own job: Descriptions explain ideas without tool names or commands, Considerations stay tool-neutral where possible, and every tool in Solutions has a command or first step.
+- [ ] If two drafts were merged, the user has been told every point and block that was dropped from either draft.
 - [ ] Prose is one sentence per line; no existing one-sentence-per-line content was reflowed into wrapped paragraphs.
 - [ ] Added content doesn't contradict existing good content in the draft.
 
@@ -506,6 +735,7 @@ After integrating sources, verify the page still meets the RSQKit core principle
 | In scope | Out of scope |
 |---|---|
 | Pasted text provided by the user | Content from links on pages linked by the fetched pages (2+ levels deep) |
+| A second draft of the same page, to be merged (see Merging Two Drafts) | Merging pages on different topics into one page |
 | Attached files (PDF, doc, md, etc.) | Fabricating content not in the sources |
 | URLs provided by the user | Changing the RSQKit page format (adding a block is allowed only as described in Adding a Block) |
 | Links found on fetched pages (1 level deep, relevant only) | Reproducing external content verbatim at length |
@@ -837,6 +1067,11 @@ The following is the embedded tools registry extracted from `tool_and_resource_l
 | `fair-rs-evaluator` | FAIRsoft Evaluator | https://openebench.bsc.es/observatory/Evaluation |
 | `fair-rs-checklist` | FAIR software checklist | https://fairsoftwarechecklist.net |
 | `codecheck` | CODECHECK | https://codecheck.org.uk/ |
+| `pyright` | Pyright | https://github.com/microsoft/pyright |
+| `clang-tidy` | clang-tidy | https://clang.llvm.org/extra/clang-tidy/ |
+| `cppcheck` | cppcheck | https://cppcheck.sourceforge.io/ |
+| `jet-jl` | JET.jl | https://aviatesk.github.io/JET.jl/stable/ |
+| `aqua-jl` | Aqua.jl | https://juliatesting.github.io/Aqua.jl/stable/ |
 | `rsfc` | Research Software FAIRness Checks | https://rsfc.linkeddata.es |
 | `apache-license` | Apache-2.0 | https://spdx.org/licenses/Apache-2.0.html |
 | `cc-by-license` | CC-BY-SA-4.0 | https://spdx.org/licenses/CC-BY-SA-4.0.html |
@@ -852,15 +1087,29 @@ The following is the embedded tools registry extracted from `tool_and_resource_l
 | `zotero` | Zotero | https://www.zotero.org/ |
 | `cffconvert` | cffconvert | https://github.com/citation-file-format/cffconvert |
 | `apicuron` | APICURON | https://apicuron.org/ |
-| `clang-tidy` | clang-tidy | https://clang.llvm.org/extra/clang-tidy/ |
-| `cppcheck` | cppcheck | https://cppcheck.sourceforge.io/ |
+| `contributor-covenant` | Contributor Covenant | https://www.contributor-covenant.org/ |
+| `perf` | perf | https://perf.wiki.kernel.org/index.php/Main_Page |
+| `github-packages` | GitHub Packages | https://docs.github.com/en/packages |
+| `openssf-scorecard` | OpenSSF Scorecard | https://openssf.org/projects/scorecard/ |
+| `owasp-dependency-check` | OWASP Dependency-Check | https://owasp.org/www-project-dependency-check/ |
+| `github-secret-scanning` | GitHub secret scanning | https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning |
+| `sigstore` | Sigstore | https://www.sigstore.dev/ |
+| `cosign` | Cosign | https://github.com/sigstore/cosign |
+| `aflpp` | AFL++ | https://aflplus.plus/ |
+| `coverage-py` | coverage.py | https://coverage.readthedocs.io/ |
+| `lcov` | lcov | https://github.com/linux-test-project/lcov |
+| `gprof` | gprof | https://sourceware.org/binutils/docs/gprof/ |
+| `addresssanitizer` | AddressSanitizer | https://clang.llvm.org/docs/AddressSanitizer.html |
+| `undefinedbehaviorsanitizer` | UndefinedBehaviorSanitizer | https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html |
+| `threadsanitizer` | ThreadSanitizer | https://clang.llvm.org/docs/ThreadSanitizer.html |
+| `atheris` | Atheris | https://github.com/google/atheris |
+| `verrou` | Verrou | https://github.com/edf-hpc/verrou |
+| `verificarlo` | Verificarlo | https://github.com/verificarlo/verificarlo |
+| `zap` | ZAP | https://www.zaproxy.org/ |
 | `fortran-linter` | fortran-linter | https://github.com/cphyc/fortran-linter |
 | `flint` | flint | https://github.com/JonasToth/flint |
-| `pyright` | Pyright | https://github.com/microsoft/pyright |
-| `jet-jl` | JET.jl | https://aviatesk.github.io/JET.jl/stable/ |
-| `aqua-jl` | Aqua.jl | https://juliatesting.github.io/Aqua.jl/stable/ |
 
-*Note: this registry is embedded from `tool_and_resource_list.yml`. Last regenerated 2026-06-22 from the file provided by the user (189 entries). The final 7 rows (`clang-tidy`, `cppcheck`, `fortran-linter`, `flint`, `pyright`, `jet-jl`, `aqua-jl`) are static-analysis linters that are not yet in `tool_and_resource_list.yml`; they come from an unmerged pull request and are expected to land in the production file. Remove them here if that PR is rejected. If the user provides a newer version of the file, use that in preference to this table, and update this prompt to match.*
+*Note: this registry is embedded from `tool_and_resource_list.yml`. Last regenerated 2026-12-26 from the live RSQKit repository (commit 83b3ce8, 213 entries). The final 2 rows (`fortran-linter`, `flint`) are static-analysis linters that are not in `tool_and_resource_list.yml`; they were taken out of the static analysis pull request in May 2026, before it was merged. Remove them here if they are not going to be added back. If the user provides a newer version of the file, use that in preference to this table, and update this prompt to match.*
 
 ---
 
@@ -973,8 +1222,9 @@ The **Content summary** column captures what each page actually covers in its bo
 | `ci_cd` | Continuous Integration and Continuous Delivery/Deployment | Defines CI vs continuous delivery vs continuous deployment and the practices they automate (builds, automated testing, code-quality checks, deployment pipelines, monitoring, rollback), plus the tool categories — VCS-integrated CI services, pipeline runners, testing tools, artefact registries, containerisation/orchestration, IaC. Parent page for tool- and org-specific CI sub-tasks. |
 | `ci_testing_matrices` | Managing complex CI testing matrices for research software | Testing efficiently across large matrices of compilers, library versions, architectures and platforms — taming combinatorial explosion with pairwise testing (allpairspy) and exclusion rules, optimising pipeline performance via container strategies, layer caching and wave scheduling, managing multi-platform/HPC hardware diversity and performance-regression detection, and a phased adoption plan (with a resource/energy sustainability note). |
 | `citing_software` | Citing software | What software citation is and why it matters (reproducibility, credit, impact tracking), the elements of a citation, and the Citation File Format — creating and validating a CITATION.cff file with cffinit/cffconvert so humans and tools (GitHub, Zenodo, Zotero) can reuse the metadata. |
+| `code_of_conduct` | Creating and enforcing a code of conduct | Two linked tasks: creating a code of conduct for a research software project (adopting it early, starting from a widely used template such as the Contributor Covenant, setting a concrete scope that covers all project spaces, power imbalances in research groups, institutional review, placing CODE_OF_CONDUCT.md where people will see it); and enforcing it (private reporting channels with an alternative contact, confidentiality, conflicts of interest, a documented range of proportionate responses, response times, protection against retaliation, periodic review). |
 | `code_review` | Performing a code review | What code review is and why it matters for research software (early error detection, knowledge sharing, reproducibility, onboarding), what to focus on (correctness, testing, documentation, modularity) versus what to avoid (style nitpicking, rewrites, blame), and supporting practices/tools — pull requests, linters, CI, CODECHECK. |
-| `complete_bibliographic_metadata_codemeta` | Creating bibliographic metadata with CodeMeta | Creating and maintaining a codemeta.json file for discoverability and citation — required fields and good practice (persistent identifiers/DOIs, ORCID iDs, SPDX licence, linking the reference publication, funder IDs), generation tools (CodeMeta Generator, SOMEF, auto-codemeta) and JSON-LD validation, with a worked example. |
+| `complete_software_metadata_codemeta` | Creating software metadata with CodeMeta | Creating and maintaining a codemeta.json file for discoverability and citation — required fields and good practice (persistent identifiers/DOIs, ORCID iDs, SPDX licence, linking the reference publication, funder IDs), generation tools (CodeMeta Generator, SOMEF, auto-codemeta) and JSON-LD validation, with a worked example. |
 | `computational_workflows` | Computational workflows | What computational workflows are (actions, workflow definition languages, management systems), their benefits (reproducibility, automation, scaling, provenance, modularity), choosing a system by domain/facility/community, discovering and registering workflows (WorkflowHub, Galaxy, Dockstore, nf-core, REANA), describing them with Workflow RO-Crate, and FAIR alignment. |
 | `creating_good_readme` | Creating a good README | Why a README is a project's entry point and how a good one drives adoption, transparency and maintenance, plus the key sections — description, requirements, installation, configuration, usage, contribution, acknowledgements, citation, licence — with research-specific additions (reproducing experiments, linking outputs) and automated metadata extraction via SOMEF. |
 | `credit_recognition_research_software` | Credit and recognition for research software and people who write it | Two linked tasks: making contributions visible, citable and verifiable (CRediT/CRO roles, ORCID, DOIs, CITATION.cff/codemeta.json, recognition platforms APICURON and BIP! Scholar); and building the career-progression evidence base (pairing metrics with narrative, linking releases to ORCID, documenting adoption/reuse, peer recognition via HiddenREF/SSI Fellowships). |
@@ -982,19 +1232,23 @@ The **Content summary** column captures what each page actually covers in its bo
 | `documenting_software_project` | Documenting software project | User- and collaborator-facing documentation of a project as a whole (distinct from internal code docs) — audience and purpose, structure, keeping it current and accessible for reproducibility, and the standard file set: README, INSTALL, LICENSE, CITATION, CONTRIBUTING, CODE_OF_CONDUCT, contributor lists, roadmap, changelog. |
 | `documenting_software_readthedocs` | Documenting software using 'Read The Docs' | Using Read the Docs to publish and host documentation — how it relates to Sphinx/MkDocs source and GitHub/GitLab CI, and step-by-step setup: generating doc sources, hosting in Git, importing the project, configuring `.readthedocs.yaml`, wiring CI webhooks for automatic builds, and publishing. |
 | `fair_rs` | Adopting FAIR research software practices | What FAIR research software means in practice (Findable, Accessible, Interoperable, Reusable) with concrete actions per principle — metadata standards (CodeMeta), persistent identifiers/DOIs, public repositories/registries, licensing, citation, documentation — how FAIR relates to broader quality and reproducibility, and FAIRness assessment tools (FAIR checklist, FAIRsoft Evaluator, howfairis, CODECHECK, RSFC). |
+| `future_proofing` | Future-proofing your research software | Designing research software so that it stays usable and reproducible years after the project ends — reproducibility as a spectrum, environment drift, relying on open documented standards and file formats rather than proprietary ones, early modularity, version control throughout, versioning and archiving software alongside data, choosing stable dependencies, capturing the environment in dependency files, and containers for stronger environment guarantees. |
 | `improving_environmental_sustainability` | Improving environmental sustainability | Measuring and reducing software's environmental impact — the Green Software Foundation's energy-efficiency, hardware-efficiency and carbon-awareness aspects and the GREENER principles, plus practical routes: training and certification (GreenDiSC), the Software Carbon Intensity framework, and emissions-monitoring tools (CodeCarbon, Green Algorithms, carbontracker, Greenspector, Ecograder). |
 | `languages_tools_infrastructures` | Choosing languages, tools & infrastructures | Choosing programming languages, tools/frameworks and infrastructures — the decision factors (community practice and local expertise, language/ecosystem fit, lifecycle stage from rapid prototyping to joining an existing project), an opinionated set of good default languages by purpose (Python, C++, JS/TS, R, Fortran, Julia, Rust, CUDA/OpenCL, shell), and starting from community templates. |
 | `licensing_software` | Licensing software | Copyright and licensing for research software — why a licence is essential for reuse (the 'R' in FAIR) and the IP/ownership considerations (employer and funder rights, third-party code), the main licence families and trade-offs (public domain, permissive MIT/BSD/Apache, copyleft GPL/LGPL/AGPL, Creative Commons for non-code), and how to apply a licence including per-file with REUSE; tools choosealicense, SPDX, reuse. |
 | `maintaining_research_software` | Maintaining research software | Two linked tasks: keeping research software functioning, understandable and usable over time (treating maintenance as ongoing, managing dependencies as a liability, automated testing and scheduled CI, documentation upkeep, versioning and changelogs, reducing the bus factor, recruiting help, securing maintenance funding, and archiving/deprecating gracefully); and tracking and managing technical debt (recording it visibly, allocating protected time, refactoring incrementally with tests, and using static analysis). |
 | `org_gitlab_ci_infra_for_github_project` | Using organisational GitLab CI infrastructure for your GitHub project | Running CI for a GitHub-hosted project on an organisation's own GitLab runners when GitHub's free tier lacks the hardware (GPUs, alternative architectures) or capacity — repository and fork mirroring, bidirectional CI status reporting back to GitHub, access/security management, configuring and tagging specialised runners, and the monitoring, reliability (webhooks, token rotation, redundancy) and workflow-complexity trade-offs of a hybrid setup. |
 | `packaging_software` | Packaging software | Preparing software so others can install and reuse it — distinguishing packaging from publishing and releasing, what packaging involves (standard structure, config/build files, metadata, simple install), and three distribution routes: code-hosting platforms, language-specific package registries (PyPI, CRAN, npm, Maven), and container/workflow registries (Docker, Singularity, WorkflowHub, Dockstore). |
+| `performance_profiling_and_optimization` | Performance: profiling and optimisation | Two linked tasks: profiling research software to find bottlenecks (measuring rather than guessing, choosing a profiler for the resource that is the constraint, profiling overhead, representative input data, coarse-grained then line-level profiling, re-profiling after changes, SIG-RPC profiler database); and optimising once the bottleneck is known (algorithmic improvements before micro-optimisation, language-specific techniques, parallelism only after sequential gains, preserving correctness by re-running tests, trade-offs with readability, SIG-RPC optimisation database and case studies). |
 | `publishing_software` | Publishing software | Umbrella/landing page for publishing research software so others can find, understand, use and cite it — framing the constituent steps in suggested order (documentation, metadata, identifiers, citation, packaging, releasing, archiving with a DOI) and linking the dedicated sub-task pages. (Index page: no H3 sub-sections; summary derived from intro and child-page list.) |
 | `releasing_software` | Releasing software | How to create code releases — what a release and changelog are, versioning schemes (semantic vs calendar versioning), and practical steps to publish a release on a code-hosting platform (worked GitHub example) including automatic DOI minting via Zenodo integration. |
 | `reproducible_software_environments` | Reproducible software environments | What reproducible software environments are and the approaches to creating them — language-specific virtual environments, containers (Docker, Singularity/Apptainer), system-level tools (Vagrant, NixOS, Packer) and computational-workflow environments — with a focus on per-project virtual development environments: why they matter for dependency isolation, portability and sharing, and the package/environment managers per language (pip/venv, poetry, uv, conda for Python; renv for R; Pkg.jl, Conan, Maven, Bundler; Spack/Nix/Guix). |
+| `research_software_security` | Improving research software security | Improving the security of research software as part of quality — confidentiality, integrity and availability, dependencies and the supply chain, repository configuration (branch protection, review, token permissions), handling secrets in Git history, and the limits of security tools — with practical steps: a lightweight repository security baseline, secret detection, static security analysis, dependency scanning and automated updates, security checks in CI/CD, signed releases, private vulnerability reporting and documented security expectations. |
 | `software_documentation` | Software documentation | Umbrella/landing page introducing software documentation and its two main aspects — project documentation (the software as a whole, for users and collaborators) and code documentation (how the code works internally, for developers and maintainers) — and why both matter for understandability, reusability and sustainability; links to the dedicated sub-task pages. (Index page: no H3 sub-sections; summary derived from intro and child-page list.) |
 | `software_identifiers` | Software identifiers | Why and how to uniquely identify software and its versions — the reasons (compatibility, security fixes, reproducibility, collaboration, CI/CD) and the identifier methods with their trade-offs (semantic versioning, DOIs, cryptographic hashes/checksums, UUIDs, Git commit hashes), then a practical guide to obtaining and using DOIs via Zenodo (concept vs release DOIs, GitHub integration, the GitLab route with codemeta + eossr/gitlab2zenodo) and adding the DOI badge to your repository. |
 | `software_management_planning` | Software Management Planning | Preparing a Software Management Plan (SMP) — what it is and the core areas it covers (reproducibility/reusability, funding and milestones, community standards, accessibility, crediting and impact), key considerations (a living document, stakeholder engagement, engineering best practices plus governance and long-term maintenance, tailoring rigour to software type per the EVERSE three-tier view, and being both human-readable and machine-actionable), and the available templates, tools and guides (ELIXIR SMP, Software Management Wizard, maSMP, SSI guide and checklist, and others). |
 | `software_metadata` | Software metadata | What software metadata is and why it matters for discoverability, reuse and interoperability — the attributes it captures and which matter for which use case (citation vs replication vs discovery), the main standards (CodeMeta, SPDX, Dublin Core, Schema.org/BioSchemas; build/package metadata like pyproject.toml, pom.xml, package.json; container/deployment metadata like SBOM, OCI, Dockerfile), and a focused guide to CodeMeta — what it is, who consumes it, and how to create a codemeta.json (CodeMeta Generator, SOMEF, or manually). |
+| `static_analysis` | Using static analysis | Using static analysis to find bugs, enforce coding standards and check types before the code runs — the distinct levels of linting, type checking and security scanning, introducing tools to an established codebase with baselines, uneven tool support across languages (Python and R well served, Fortran and Julia less so), choosing a maintained tool per language (ruff, mypy, pyright, bandit, lintr, clang-tidy, cppcheck, JET.jl, Aqua.jl), agreeing rules and suppressions, running checks in CI and pre-commit, and when to skip it. |
 | `structuring_software_projects` | Software project structure | Why a clear, consistent directory structure matters for navigation, collaboration and reproducibility, and good practices for organising a project — a single well-named directory, top-level metadata files (README, LICENSE, CITATION.cff, codemeta.json), labelled sub-directories (code/src, data with raw/processed separation, results, doc, figures), file/directory naming conventions, putting the project under version control, and example layouts (generic, and a Python src layout via fair-python-cookiecutter or Poetry). |
 | `task_automation_github_actions` | Task automation using GitHub Actions | Setting up GitHub Actions for task automation (CI/CD) on a repository — what Actions and workflows are, the prerequisites and concepts (the .github/workflows directory, YAML syntax, event triggers, the Marketplace, runner OS options, secrets), and worked steps: creating a basic workflow, reusing pre-built Marketplace actions (e.g. setup-python), and automating testing with pytest. |
 | `task_automation_gitlab_ci_cd` | Task automation using GitLab CI/CD | Setting up GitLab CI/CD for a GitLab repository — what it is (the GitLab equivalent of GitHub Actions, with migration pointers) and what it automates (testing, builds, Docker images, documentation deployment, packaging, dependency checks), the prerequisites and concepts (runners, the .gitlab-ci.yml file, the Pipelines view, the CI/CD Catalog), and a worked pipeline example explaining stages and jobs. |
@@ -1004,7 +1258,9 @@ The **Content summary** column captures what each page actually covers in its bo
 | `writing_readable_code` | Writing readable code | Why source-code readability matters for reusability (the 'R' in FAIR) and future maintenance, and the practices that improve it — consistent formatting, modular structure, descriptive names, well-placed comments and docstrings, following a community style guide (PEP8, R, Google), design patterns, type annotations with a checker (mypy), automated formatters (black) and linters (pylint), informative directory structure, and reusing well-tested libraries. |
 | `writing_research_software_story` | Writing a Research Software Story | What a Research Software Story is — a structured narrative capturing the context and role of a research software project (the problem it addresses, the community around it, and the practices and tools that support it, rather than how to run it) — who benefits (new contributors, project leaders, funders/reviewers) and the reflective value of writing one, the template sections it follows, and practical ways to produce a version-zero draft (working through the template, a paired interview, or LLM-assisted structured prompting), plus refinement tips and seminar resources. |
 
-*Note: this list reflects the live RSQKit task pages as of 22 June 2026 — 34 pages. New pages may have been added since; ask the user to confirm if you are unsure whether a related page exists.*
+*Note: this list reflects the live RSQKit task pages in `pages/tasks/` as of 5 October 2026 (repository commit 85cef13) — 39 pages. New pages may have been added since; ask the user to confirm if you are unsure whether a related page exists.*
+
+*Renamed page: `complete_bibliographic_metadata_codemeta` is now `complete_software_metadata_codemeta`. Treat the old ID as stale; as of October 2026 `software_metadata.md` and `credit_recognition_research_software.md` still list the old ID in their `related_pages`, which should be corrected.*
 
 *File-name vs `page_id` mismatches in the current set (always key on the `page_id`): `software_maintenance.md` → `maintaining_research_software`; `software_project_structure.md` → `structuring_software_projects` (this page was previously `organising_software_projects` — treat that old ID as stale); `writing_research_software_stories.md` → `writing_research_software_story` (singular).*
 
@@ -1176,15 +1432,17 @@ Left unchanged:
 When running the full pipeline, structure your response as:
 
 1. **The complete page file** — one fenced code block containing, in order: the YAML front matter, the page body with tool tags and reference-style links, Further Reading, AI Disclosure, and the link definition block. This is the file the user will commit.
-2. **Concept inventory** — the list of distinct insights from Part 1, each confirmed as present on the page.
-3. **Tool tag summary** — the replacements/left-as-plain/potential-new-tools summary from Part 3, including backticked tool names, plus any suggested YAML registry entries.
-4. **Link conversion summary** — the conversions summary from Part 5.
-5. **Readability scores (only if the check was run)** — body word count, average sentence length, Gunning Fog and Flesch Reading Ease, followed by this note, word for word:
+2. **Concept inventory** — the list of distinct insights from Part 1, each confirmed as present on the page, or marked as dropped with the reason.
+3. **Page plan (only if the page has four or more blocks, or a block was dropped or shortened because another RSQKit page covers it)** — the blocks in order, with the words allocated to each, and any block that was dropped or shortened, with the page that covers it.
+4. **Tool tag summary** — the replacements/left-as-plain/potential-new-tools summary from Part 3, including backticked tool names, plus any suggested YAML registry entries.
+5. **Link conversion summary** — the conversions summary from Part 5.
+6. **Readability scores (only if the check was run)** — body word count, average sentence length, Gunning Fog and Flesch Reading Ease, followed by this note, word for word:
 
    > Note - technical vocabulary raises these scores whatever the sentence length, so use them to check direction between drafts, not as a target
 
-6. **Open items** — anything requiring the user's input: empty `contributors`, unconfirmed model name, earlier AI stages for a multi-stage disclosure, proposed registry entries to review, any new H2 block proposed by enrichment (do not write it; give its heading, one sentence on what it would cover and its estimated length, and rerun from Part 2 if the user confirms), enrichment content dropped for budget reasons, and a note if the readability check could not be run.
-7. **(Optional, if enrichment ran)** a brief summary of what was changed and why, listing which concept inventory items were added and which existing content was cut to make room.
+7. **Open items** — anything requiring the user's input: empty `contributors`, unconfirmed model name, earlier AI stages for a multi-stage disclosure, proposed registry entries to review, any new H2 block proposed by enrichment (do not write it; give its heading, one sentence on what it would cover and its estimated length, and rerun from Part 2 if the user confirms), any content dropped for budget reasons in drafting or enrichment, and a note if the readability check could not be run.
+8. **(Optional, if enrichment ran)** a brief summary of what was changed and why, listing which concept inventory items were added and which existing content was cut to make room.
+9. **Merge report (only if two drafts were merged)** — what each draft did better, and every point and block from either draft that is not on the merged page, with the reason, and any format faults that were fixed.
 
 Do not show intermediate drafts, and do not narrate the pipeline stage by stage — present the finished result.
 
@@ -1194,7 +1452,10 @@ Do not show intermediate drafts, and do not narrate the pipeline stage by stage 
 - [ ] Page uses the correct heading hierarchy: H2 for task question(s), H3 for Description / Considerations / Solutions.
 - [ ] The word "Task" does not appear as a heading — the task question itself is the H2 heading.
 - [ ] The page is split into separate blocks only where readers would arrive with different questions, each needing its own evidence, trade-offs and actions; thin sub-tasks are merged.
-- [ ] A multi-block page opens with a block that sets out the frame for the rest.
+- [ ] A multi-block page opens with a conceptual introduction that sets out the frame for the rest.
+- [ ] A page about an ongoing practice ends with a workflow block; a page about a one-off task does not need one.
+- [ ] The blocks were planned before drafting (Page Plan), and the questions behind them cover the reader situations that apply to this topic, without invented ones.
+- [ ] No block repeats what a live RSQKit page already covers; where readers would expect a covered topic here, it has a short treatment and a link.
 - [ ] No headings are missing or at the wrong level.
 - [ ] Body prose is one sentence per line, including inside bullets; paragraphs are separated by blank lines, with no blank line between sentences of the same paragraph.
 - [ ] Lists use `-` markers; lists with any multi-sentence bullet have a blank line between every bullet.
@@ -1209,22 +1470,30 @@ Do not show intermediate drafts, and do not narrate the pipeline stage by stage 
 - [ ] Solutions steps address the reader directly ("choose a tool", "start with...").
 - [ ] Tone is professional, direct, and approachable throughout — approachable does not mean casual, chatty, or padded.
 - [ ] Average sentence length is about 10–15 words; no sentence over 25 words without good reason.
+- [ ] Each sentence makes one point; no sentence packs in a list of more than three items, an example and a qualification.
+- [ ] Connecting words between sentences are kept, and sentences use normal grammar rather than shortened forms.
+- [ ] Each bullet can be followed on first reading by someone new to the topic.
 
 ### Task heading (H2)
 - [ ] Every H2 heading is a "How do you…" question, including the opening block.
 - [ ] The scope is specific (not vague like "Research software quality").
+- [ ] Each heading names what the reader is trying to do, not a technique or a fault category.
 - [ ] Optional one-sentence body text beneath the heading states what the page provides, if needed.
 
 ### Description section
 - [ ] Explains what the problem/task is and why it matters to the reader.
-- [ ] Scoped to this task, not the wider topic.
+- [ ] Scoped to this task, not the wider topic (except the opening block).
+- [ ] Explains the idea in plain words, with technical terms defined on first use.
+- [ ] Contains no tool names, commands or flags, unless the page is about one specific tool.
 - [ ] 3–6 sentences of prose; no padding; no bullets except the question list allowed in an opening block.
+- [ ] Sentences are grouped into short paragraphs of one to three sentences, one idea per paragraph.
 
 ### Considerations section
 - [ ] Lists things the reader genuinely needs to keep in mind.
 - [ ] Includes relevant trade-offs, characteristics, key insights.
-- [ ] Where a technique is commonly over-trusted, one bullet says what a clean result does not show; the general limit appears once, in the opening block.
+- [ ] Where readers are likely to over-trust a check, tool, validator, score, template or reference, one bullet says what a good result does not show; a general limit appears once, in the opening block.
 - [ ] No filler bullets; each point earns its place.
+- [ ] Tool-neutral where possible.
 
 ### Solutions section
 - [ ] Actionable and/or conceptually useful.
@@ -1233,6 +1502,8 @@ Do not show intermediate drafts, and do not narrate the pipeline stage by stage 
 - [ ] Links to high-quality external resources rather than reproducing their content.
 - [ ] Where a block overlaps another RSQKit page, gives the model and starting points and links to that page.
 - [ ] Does not leave the reader with nothing actionable.
+- [ ] Every recommended tool comes with what it is for and a command or first step.
+- [ ] Every task block has at least one concrete step the reader could take today.
 
 ### Further Reading section
 - [ ] Contains 3–5 entries; no more, no fewer unless quality demands it.
@@ -1246,16 +1517,20 @@ Do not show intermediate drafts, and do not narrate the pipeline stage by stage 
 - [ ] Bullets are within the anatomy limits: Considerations at most four sentences, Solutions at most three, most bullets two or three.
 - [ ] Bullet counts are within budget: 4–6 per section on a single-block page, 3–5 per section per block on a multi-block page.
 - [ ] Within a block, no fact or rationale appears more than once; nothing is repeated in three or more blocks.
-- [ ] Each H2 block is within 250–475 words (excluding code), or 350–650 only if enrichment ran; a multi-block page is within 1,800 words of body text and normally no more than 6 blocks (if enrichment ran: up to 2,000 words is allowed but best avoided).
+- [ ] Each H2 block is within 250–475 words (excluding code), or 350–650 only if enrichment ran. A short block kept under Page Plan step 3 is within 150–250 words, or under 300 if enrichment ran.
+- [ ] A multi-block page is within 2,000 words of body text (2,200 at most) and normally has no more than 6 full blocks. If enrichment ran, up to 2,400 words is allowed but best avoided.
+- [ ] Any extra word allowance was used to explain points more clearly, not to add more points.
 - [ ] No signposting or summary sentences.
 - [ ] The compression pass has been run before presenting the draft.
-- [ ] Every item in the Concept Inventory is present on the page.
+- [ ] The Practitioner check was done and its answers are reflected in the Concept Inventory.
+- [ ] Every item in the Concept Inventory is present on the page, or the user has been told which items were dropped to keep the page readable.
 - [ ] No absolute rules or rankings were introduced without a source.
 
 ### Enrichment (only if Part 2 ran)
 - [ ] Every source-backed addition is accurate and not reproduced verbatim at length.
 - [ ] Any new H2 block proposed by enrichment was not written without the user's confirmation; in the single-pass pipeline it is listed under Open items instead.
 - [ ] The concept inventory includes any insights added from the sources.
+- [ ] If two drafts were merged, every point and block dropped from either draft is reported, with the reason.
 
 ### Tool tags
 - [ ] Every registry-matched tool link is replaced with `{% tool "id" %}` — all occurrences.
@@ -1281,6 +1556,8 @@ Do not show intermediate drafts, and do not narrate the pipeline stage by stage 
 ### Overall quality
 - [ ] Reader can form a correct understanding without following any links.
 - [ ] The page states what is different about the task for research software, where anything is.
+- [ ] The page does not quietly assume one setting, such as one kind of project, one stage of a project's life, one language or one scale of computing (Page Plan step 2).
+- [ ] Where acting on the page could affect other people, systems, data or legal rights, the page says what permission, consent, isolation or check is needed first.
 - [ ] Links present are to high-quality, stable, relevant external material.
 - [ ] Content is factually accurate and reflects current good practice.
 - [ ] No adoption claims or consensus statements appear without a source or hedging — "widely used" rather than "the most widely adopted"; "common practice" rather than "the standard".
