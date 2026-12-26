@@ -363,6 +363,11 @@ The following is the embedded tools registry extracted from `tool_and_resource_l
 | `fair-rs-evaluator` | FAIRsoft Evaluator | https://openebench.bsc.es/observatory/Evaluation |
 | `fair-rs-checklist` | FAIR software checklist | https://fairsoftwarechecklist.net |
 | `codecheck` | CODECHECK | https://codecheck.org.uk/ |
+| `pyright` | Pyright | https://github.com/microsoft/pyright |
+| `clang-tidy` | clang-tidy | https://clang.llvm.org/extra/clang-tidy/ |
+| `cppcheck` | cppcheck | https://cppcheck.sourceforge.io/ |
+| `jet-jl` | JET.jl | https://aviatesk.github.io/JET.jl/stable/ |
+| `aqua-jl` | Aqua.jl | https://juliatesting.github.io/Aqua.jl/stable/ |
 | `rsfc` | Research Software FAIRness Checks | https://rsfc.linkeddata.es |
 | `apache-license` | Apache-2.0 | https://spdx.org/licenses/Apache-2.0.html |
 | `cc-by-license` | CC-BY-SA-4.0 | https://spdx.org/licenses/CC-BY-SA-4.0.html |
@@ -378,12 +383,26 @@ The following is the embedded tools registry extracted from `tool_and_resource_l
 | `zotero` | Zotero | https://www.zotero.org/ |
 | `cffconvert` | cffconvert | https://github.com/citation-file-format/cffconvert |
 | `apicuron` | APICURON | https://apicuron.org/ |
-| `clang-tidy` | clang-tidy | https://clang.llvm.org/extra/clang-tidy/ |
-| `cppcheck` | cppcheck | https://cppcheck.sourceforge.io/ |
+| `contributor-covenant` | Contributor Covenant | https://www.contributor-covenant.org/ |
+| `perf` | perf | https://perf.wiki.kernel.org/index.php/Main_Page |
+| `github-packages` | GitHub Packages | https://docs.github.com/en/packages |
+| `openssf-scorecard` | OpenSSF Scorecard | https://openssf.org/projects/scorecard/ |
+| `owasp-dependency-check` | OWASP Dependency-Check | https://owasp.org/www-project-dependency-check/ |
+| `github-secret-scanning` | GitHub secret scanning | https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning |
+| `sigstore` | Sigstore | https://www.sigstore.dev/ |
+| `cosign` | Cosign | https://github.com/sigstore/cosign |
+| `aflpp` | AFL++ | https://aflplus.plus/ |
+| `coverage-py` | coverage.py | https://coverage.readthedocs.io/ |
+| `lcov` | lcov | https://github.com/linux-test-project/lcov |
+| `gprof` | gprof | https://sourceware.org/binutils/docs/gprof/ |
+| `addresssanitizer` | AddressSanitizer | https://clang.llvm.org/docs/AddressSanitizer.html |
+| `undefinedbehaviorsanitizer` | UndefinedBehaviorSanitizer | https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html |
+| `threadsanitizer` | ThreadSanitizer | https://clang.llvm.org/docs/ThreadSanitizer.html |
+| `atheris` | Atheris | https://github.com/google/atheris |
+| `verrou` | Verrou | https://github.com/edf-hpc/verrou |
+| `verificarlo` | Verificarlo | https://github.com/verificarlo/verificarlo |
+| `zap` | ZAP | https://www.zaproxy.org/ |
 | `fortran-linter` | fortran-linter | https://github.com/cphyc/fortran-linter |
 | `flint` | flint | https://github.com/JonasToth/flint |
-| `pyright` | Pyright | https://github.com/microsoft/pyright |
-| `jet-jl` | JET.jl | https://aviatesk.github.io/JET.jl/stable/ |
-| `aqua-jl` | Aqua.jl | https://juliatesting.github.io/Aqua.jl/stable/ |
 
-*Note: this registry is embedded from `tool_and_resource_list.yml`. Last regenerated 2026-06-22 from the file provided by the user (189 entries). The final 7 rows (`clang-tidy`, `cppcheck`, `fortran-linter`, `flint`, `pyright`, `jet-jl`, `aqua-jl`) are static-analysis linters that are not yet in `tool_and_resource_list.yml`; they come from an unmerged pull request and are expected to land in the production file. Remove them here if that PR is rejected. If the user provides a newer version of the file, use that in preference to this table, and update this skill to match.*
+*Note: this registry is embedded from `tool_and_resource_list.yml`. Last regenerated 2026-12-26 from the live RSQKit repository (commit 83b3ce8, 213 entries). The final 2 rows (`fortran-linter`, `flint`) are static-analysis linters that are not in `tool_and_resource_list.yml`; they were taken out of the static analysis pull request in May 2026, before it was merged. Remove them here if they are not going to be added back. If the user provides a newer version of the file, use that in preference to this table, and update this skill to match.*
