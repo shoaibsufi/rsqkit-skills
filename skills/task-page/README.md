@@ -76,7 +76,7 @@ There are five skills in the RSQKit task page family. They are designed to be us
 5. rsqkit-task-page-ref-style-links  — convert the remaining links to reference style
 ```
 
-Steps 2 and 3 can be swapped. Step 5 must come after steps 2 and 3 — tool links need to have become tool tags first, and any links added by enrichment need to exist so they are converted too. Steps 4 and 5 can be swapped: metadata touches only the front matter and the link conversion touches only link syntax, so neither disturbs the other.
+Step 3 must come after step 2, because enrichment can add tool links that also need to become tool tags. Step 5 must come after steps 2 and 3 — tool links need to have become tool tags first, and any links added by enrichment need to exist so they are converted too. Steps 4 and 5 can be swapped: metadata touches only the front matter and the link conversion touches only link syntax, so neither disturbs the other.
 
 ---
 

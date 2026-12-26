@@ -1,6 +1,6 @@
 ---
 name: rsqkit-task-page-update-tools
-description: Use this skill whenever the user wants to replace tool links, or tool names written in backticks, in an RSQKit task page with the RSQKit tool tag syntax {% tool "id" %}. Trigger when the user says things like "update the tool links", "replace links with tool tags", "add tool tags to this page", "convert links to tool syntax", or any similar phrasing. Also trigger when the user wants to check whether tools mentioned on a page exist in the tool_and_resource_list.yml file, or wants suggestions for new tool entries to add to that file. Always use this skill after rsqkit-task-page has produced a draft and before rsqkit-task-page-metadata is run, though order relative to rsqkit-task-page-enrich is flexible.
+description: Use this skill whenever the user wants to replace tool links, or tool names written in backticks, in an RSQKit task page with the RSQKit tool tag syntax {% tool "id" %}. Trigger when the user says things like "update the tool links", "replace links with tool tags", "add tool tags to this page", "convert links to tool syntax", or any similar phrasing. Also trigger when the user wants to check whether tools mentioned on a page exist in the tool_and_resource_list.yml file, or wants suggestions for new tool entries to add to that file. Always use this skill after rsqkit-task-page has produced a draft and before rsqkit-task-page-ref-style-links, because tools are matched on the URL inside each link. Run it after any rsqkit-task-page-enrich pass, since enrichment adds new links that must also be matched against the registry. Order relative to rsqkit-task-page-metadata is flexible, since that skill touches only the front matter.
 ---
 
 # RSQKit Task Page Update Tools Skill
@@ -174,8 +174,8 @@ Generate the description from what you know about the tool. Flag it clearly as a
 
 ## Important Constraints
 
-- **Do not modify Further Reading links.** The Further Reading section contains links to books, papers, and documentation resources. These should always remain as plain Markdown links — do not replace them with tool tags even if a tool in the registry has the same URL or name. Further Reading is for human-readable references, not tool tags.
-- **Do not modify internal RSQKit page links** (relative links or links to other RSQKit pages).
+- **Do not tool-tag Further Reading links.** The Further Reading section contains links to books, papers, and documentation resources. These must never become tool tags, even if a tool in the registry has the same URL or name. Further Reading is for human-readable references, not tool tags. This rule is only about tool tags: `rsqkit-task-page-ref-style-links` still converts these links to reference style later.
+- **Do not tool-tag internal RSQKit page links** (relative links or links to other RSQKit pages). They are not tools. `rsqkit-task-page-ref-style-links` still converts them to reference style later.
 - **Preserve link context.** When a tool is mentioned multiple times on the page, replace all occurrences, whether linked or backticked.
 - **Do not modify fenced code blocks or inline code that is not a bare tool name.** Commands, flags, paths and code expressions stay as they are.
 - **Do not add tool tags for tools not in the registry** — only suggest YAML entries; never emit `{% tool "id" %}` for an id that does not exist in the registry.
