@@ -23,6 +23,8 @@ related_pages:
   tasks: [page_id_one, page_id_two]
 quality_indicators: [indicator_abbreviation_one, indicator_abbreviation_two]
 keywords: ["keyword one", "keyword two", "keyword three"]
+stages: [stage_id_one, stage_id_two]
+roles: [role_id_one, role_id_two]
 ---
 ```
 
@@ -84,6 +86,45 @@ Guidelines:
 - Aim for 3–12 keywords. Pages with several H2 blocks will usually need more keywords than single-block pages, so that each block is covered. Avoid padding with generic terms like "software" or "research" unless they are genuinely distinctive.
 - All lowercase.
 
+### `stages`
+A list of the software lifecycle stages the page helps with. The Tasks page uses this field to let readers filter pages by stage, so a page without it will not appear when a reader picks a stage.
+
+Use only these ids, which come from `_data/task_filter_categories.yml`:
+
+| id | Shown as | Choose it when the page helps with |
+|---|---|---|
+| `planning` | Planning | setting up the project, its scope, funding, roles or plans |
+| `requirements` | Requirements | working out what the software needs to do |
+| `design` | Design | choosing the structure, languages, tools or environments |
+| `development` | Development | writing, changing or reviewing code |
+| `quality_assurance` | QA & documentation | testing, checking or documenting the software |
+| `use_evaluation` | Use & evaluation | running the software, or judging whether it is fit for purpose |
+| `release` | Release & deployment | packaging, releasing or deploying the software |
+| `archiving` | Archiving | preserving the software for the long term |
+| `publication` | Publication | publishing, citing or describing the software as a research output |
+| `maintenance` | Maintenance | keeping the software working after its first release |
+| `feedback` | Community feedback | working with users and contributors, or acting on their feedback |
+
+Choose the stages where a reader would act on the page's guidance, and list them in the order shown above. Most pages have 1–5. Do not list every stage because the topic is loosely relevant throughout a project.
+
+### `roles`
+A list of the roles the page is written for. The Tasks page uses this field to let readers filter pages by role, in the same way as `stages`.
+
+Use only these ids, which also come from `_data/task_filter_categories.yml`:
+
+- `researcher_who_codes`
+- `research_software_engineer`
+- `research_software_user`
+- `principal_investigator`
+- `project_manager`
+- `product_owner`
+- `policy_maker`
+- `trainer`
+
+Choose the roles that would act on the guidance or make decisions based on it. Most live pages include `researcher_who_codes` and `research_software_engineer`, and hands-on technical pages often list only those two. Add `principal_investigator`, `project_manager`, `product_owner` or `policy_maker` when the page covers planning, funding, governance, licensing or credit. Add `trainer` when the page is likely to be used in teaching.
+
+Tell the user which stages and roles you chose and that these are judgements for them to check.
+
 ---
 
 ## Existing Page IDs
@@ -107,8 +148,10 @@ The **Content summary** column captures what each page actually covers in its bo
 | `creating_good_readme` | Creating a good README | Why a README is a project's entry point and how a good one drives adoption, transparency and maintenance, plus the key sections — description, requirements, installation, configuration, usage, contribution, acknowledgements, citation, licence — with research-specific additions (reproducing experiments, linking outputs) and automated metadata extraction via SOMEF. |
 | `credit_recognition_research_software` | Credit and recognition for research software and people who write it | Two linked tasks: making contributions visible, citable and verifiable (CRediT/CRO roles, ORCID, DOIs, CITATION.cff/codemeta.json, recognition platforms APICURON and BIP! Scholar); and building the career-progression evidence base (pairing metrics with narrative, linking releases to ORCID, documenting adoption/reuse, peer recognition via HiddenREF/SSI Fellowships). |
 | `documenting_code` | Documenting code | Internal documentation of how code works for developers/maintainers (distinct from user-facing project docs) — audiences and types (product vs process), comments and docstrings, meaningful error messages, usage examples, quickstarts/tutorials, documenting CLIs/APIs, version-controlling docs, and automated generators (Sphinx, Doxygen, Roxygen, JSDoc, MkDocs). |
-| `documenting_software_project` | Documenting software project | User- and collaborator-facing documentation of a project as a whole (distinct from internal code docs) — audience and purpose, structure, keeping it current and accessible for reproducibility, and the standard file set: README, INSTALL, LICENSE, CITATION, CONTRIBUTING, CODE_OF_CONDUCT, contributor lists, roadmap, changelog. |
+| `documenting_software_project` | Documenting a software project | User- and collaborator-facing documentation of a project as a whole (distinct from internal code docs) — audience and purpose, structure, keeping it current and accessible for reproducibility, and the standard file set: README, INSTALL, LICENSE, CITATION, CONTRIBUTING, CODE_OF_CONDUCT, contributor lists, roadmap, changelog. |
 | `documenting_software_readthedocs` | Documenting software using 'Read The Docs' | Using Read the Docs to publish and host documentation — how it relates to Sphinx/MkDocs source and GitHub/GitLab CI, and step-by-step setup: generating doc sources, hosting in Git, importing the project, configuring `.readthedocs.yaml`, wiring CI webhooks for automatic builds, and publishing. |
+| `dynamic_analysis` | Conducting dynamic analysis | Running software and observing it at runtime to find problems that static checks and unit tests miss (memory errors, undefined behaviour, performance bottlenecks, crashing inputs) — which checks suit which languages, the runtime cost of sanitizers, the limits of a clean run, and practical steps: memory checkers and sanitizers (Valgrind, AddressSanitizer, ThreadSanitizer), profiling, coverage in CI, fuzzing (AFL++, Atheris), dynamic web scanning (ZAP), numerical checks against reference outputs (Verrou, Verificarlo), and turning findings into regression tests. |
+| `equity_diversity_inclusion` | Fostering equity, diversity, and inclusion in research software projects | Six linked tasks on equity, diversity and inclusion (EDI) in research software projects, with attention to academic power dynamics: inclusive contribution processes, accessible documentation and onboarding, supporting contributors from underrepresented groups (mentoring, participation metrics, handling demographic data under GDPR), EDI in governance (decision-making, code of conduct, succession), accessible events, and finding EDI resources and frameworks. |
 | `fair_rs` | Adopting FAIR research software practices | What FAIR research software means in practice (Findable, Accessible, Interoperable, Reusable) with concrete actions per principle — metadata standards (CodeMeta), persistent identifiers/DOIs, public repositories/registries, licensing, citation, documentation — how FAIR relates to broader quality and reproducibility, and FAIRness assessment tools (FAIR checklist, FAIRsoft Evaluator, howfairis, CODECHECK, RSFC). |
 | `future_proofing` | Future-proofing your research software | Designing research software so that it stays usable and reproducible years after the project ends — reproducibility as a spectrum, environment drift, relying on open documented standards and file formats rather than proprietary ones, early modularity, version control throughout, versioning and archiving software alongside data, choosing stable dependencies, capturing the environment in dependency files, and containers for stronger environment guarantees. |
 | `improving_environmental_sustainability` | Improving environmental sustainability | Measuring and reducing software's environmental impact — the Green Software Foundation's energy-efficiency, hardware-efficiency and carbon-awareness aspects and the GREENER principles, plus practical routes: training and certification (GreenDiSC), the Software Carbon Intensity framework, and emissions-monitoring tools (CodeCarbon, Green Algorithms, carbontracker, Greenspector, Ecograder). |
@@ -128,6 +171,7 @@ The **Content summary** column captures what each page actually covers in its bo
 | `software_metadata` | Software metadata | What software metadata is and why it matters for discoverability, reuse and interoperability — the attributes it captures and which matter for which use case (citation vs replication vs discovery), the main standards (CodeMeta, SPDX, Dublin Core, Schema.org/BioSchemas; build/package metadata like pyproject.toml, pom.xml, package.json; container/deployment metadata like SBOM, OCI, Dockerfile), and a focused guide to CodeMeta — what it is, who consumes it, and how to create a codemeta.json (CodeMeta Generator, SOMEF, or manually). |
 | `static_analysis` | Using static analysis | Using static analysis to find bugs, enforce coding standards and check types before the code runs — the distinct levels of linting, type checking and security scanning, introducing tools to an established codebase with baselines, uneven tool support across languages (Python and R well served, Fortran and Julia less so), choosing a maintained tool per language (ruff, mypy, pyright, bandit, lintr, clang-tidy, cppcheck, JET.jl, Aqua.jl), agreeing rules and suppressions, running checks in CI and pre-commit, and when to skip it. |
 | `structuring_software_projects` | Software project structure | Why a clear, consistent directory structure matters for navigation, collaboration and reproducibility, and good practices for organising a project — a single well-named directory, top-level metadata files (README, LICENSE, CITATION.cff, codemeta.json), labelled sub-directories (code/src, data with raw/processed separation, results, doc, figures), file/directory naming conventions, putting the project under version control, and example layouts (generic, and a Python src layout via fair-python-cookiecutter or Poetry). |
+| `sustain_long_term` | Sustaining a research software project | Keeping a research software project maintained, usable and supported after its initial funding — the typical risks (funding ending, hidden maintenance costs, unclear ownership, undervalued maintenance work, no lifecycle plan) and the actions for each area: technical, organisational, economic, personnel and community sustainability, maintenance budgeting, adoptability, handover and end-of-life, and using a software management plan. |
 | `task_automation_github_actions` | Task automation using GitHub Actions | Setting up GitHub Actions for task automation (CI/CD) on a repository — what Actions and workflows are, the prerequisites and concepts (the .github/workflows directory, YAML syntax, event triggers, the Marketplace, runner OS options, secrets), and worked steps: creating a basic workflow, reusing pre-built Marketplace actions (e.g. setup-python), and automating testing with pytest. |
 | `task_automation_gitlab_ci_cd` | Task automation using GitLab CI/CD | Setting up GitLab CI/CD for a GitLab repository — what it is (the GitLab equivalent of GitHub Actions, with migration pointers) and what it automates (testing, builds, Docker images, documentation deployment, packaging, dependency checks), the prerequisites and concepts (runners, the .gitlab-ci.yml file, the Pipelines view, the CI/CD Catalog), and a worked pipeline example explaining stages and jobs. |
 | `testing_software` | Testing software | What software testing is and why it matters for research credibility and reusability (early bug detection, better code structure, confidence to share openly under FAIR), the types of tests — functional (unit, integration, system, acceptance, regression) and non-functional (performance, usability, security, compatibility) plus tactics like black-box/white-box and TDD — and how to test in practice, from informal/manual testing through writing test functions to automated test frameworks (pytest, testthat, JUnit, Test.jl) and running them in CI (GitHub Actions, GitLab CI/CD). |
@@ -135,12 +179,13 @@ The **Content summary** column captures what each page actually covers in its bo
 | `using_version_control` | Using version control | Two linked tasks: choosing a version control system for a research project (the decision factors — project/team size, file types, large-binary handling, institutional policies — with Git as the default and alternatives like Git-LFS/Perforce, Mercurial and Subversion for specific needs); and implementing version control in a research workflow (establishing a branching strategy and commit/review guidelines, integrating with IDEs and CI, training the team, tagging versions for reproducibility, and maintaining the repository). |
 | `writing_readable_code` | Writing readable code | Why source-code readability matters for reusability (the 'R' in FAIR) and future maintenance, and the practices that improve it — consistent formatting, modular structure, descriptive names, well-placed comments and docstrings, following a community style guide (PEP8, R, Google), design patterns, type annotations with a checker (mypy), automated formatters (black) and linters (pylint), informative directory structure, and reusing well-tested libraries. |
 | `writing_research_software_story` | Writing a Research Software Story | What a Research Software Story is — a structured narrative capturing the context and role of a research software project (the problem it addresses, the community around it, and the practices and tools that support it, rather than how to run it) — who benefits (new contributors, project leaders, funders/reviewers) and the reflective value of writing one, the template sections it follows, and practical ways to produce a version-zero draft (working through the template, a paired interview, or LLM-assisted structured prompting), plus refinement tips and seminar resources. |
+| `writing_task_pages` | Writing task pages | How to write a task page for RSQKit itself — the principles for good pages, the task-description-considerations-solutions structure, adding and tagging tools, organising links and resources, and adding a Further Reading section. For RSQKit contributors, so rarely a related page for research software topics. |
 
-*Note: this list reflects the live RSQKit task pages in `pages/tasks/` as of 5 October 2026 (repository commit 85cef13) — 39 pages. New pages may have been added since; ask the user to confirm if you are unsure whether a related page exists.*
+*Note: this list reflects the live RSQKit task pages in `pages/tasks/` as of 17 December 2026 (repository commit 83b3ce8) — 43 pages. New pages may have been added since; ask the user to confirm if you are unsure whether a related page exists.*
 
-*Renamed page: `complete_bibliographic_metadata_codemeta` is now `complete_software_metadata_codemeta`. Treat the old ID as stale; as of October 2026 `software_metadata.md` and `credit_recognition_research_software.md` still list the old ID in their `related_pages`, which should be corrected.*
+*Renamed page: `complete_bibliographic_metadata_codemeta` is now `complete_software_metadata_codemeta`. Treat the old ID as stale; as of December 2026 `credit_recognition_research_software.md` still lists the old ID in its `related_pages`, which should be corrected.*
 
-*File-name vs `page_id` mismatches in the current set (always key on the `page_id`): `software_maintenance.md` → `maintaining_research_software`; `software_project_structure.md` → `structuring_software_projects` (this page was previously `organising_software_projects` — treat that old ID as stale); `writing_research_software_stories.md` → `writing_research_software_story` (singular).*
+*File-name vs `page_id` mismatches in the current set (always key on the `page_id`): `project_sustainability_longterm.md` → `sustain_long_term`; `software_maintenance.md` → `maintaining_research_software`; `software_project_structure.md` → `structuring_software_projects` (this page was previously `organising_software_projects` — treat that old ID as stale); `writing_research_software_stories.md` → `writing_research_software_story` (singular).*
 
 ---
 
@@ -164,9 +209,9 @@ When populating `quality_indicators`, match the page's content against the **des
 - `functional_correctness` — For analysis code specifically, is there a quantifiable measure of the functional correctness of the software output. This indicator focuses on computational/statistical correctness. For example, in an ML model software context, the indicator measures whether the repository reports metrics like Accuracy, F1-score, or ROC-AUC to prove the model performs as intended. However other performance metrics may also address the indicator. Evaluation metrics may be provided through documentation, tables or scripts available in the source code of the target tool.
 - `has_active_communication_channels` — The project has communication channels (i.e. Slack, Gitter, etc.) where users and developers can discuss project-related matters and also be up to date with updates, notices and other relevant information.
 - `has_active_contributors` — Contributions and/or other additions/updates to the project aren't centralised on only the core maintainers, but also other contributors.
-- `has_ci-tests` — This indicator aims to determine if the project runs tests before pull requests are merged.
+- `has_ci_tests` — This indicator aims to determine if the project runs tests before pull requests are merged.
 - `has_contribution_guidelines` — The software repository provides contribution guidelines in case someone wants to contribute to the project.
-- `has_no_binary_artifacts` — The repository does not contain binary artifacts. Binary artifacts are files generated by compilation or packaging tools that contain code that is no longer human-readable (i.e. .class, .jar, .war, .pyc, etc.).
+- `has_no_binary_artifacts` — The code repository (i.e. Github) does not contain tracked binary artifacts. Binary artifacts are files generated by compilation or packaging tools that contain code that is no longer human-readable (i.e. .class, .jar, .war, .pyc, etc.).
 - `has_no_linting_issues` — The project addresses or resolves warnings identified by compilers, safe modes, or linters.
 - `has_published_package` — This indicator aims to determine if a software project is published as a downloadable package.
 - `has_releases` — To enable collaborative review, the project's source repository MUST include interim versions for review between releases; it MUST NOT include only final releases. This indicator determines if a software project has releases. This can be achieved by looking for tags or using software that retrieves related data.
@@ -198,7 +243,7 @@ When populating `quality_indicators`, match the page's content against the **des
 - `version_control_use` — This indicator aims to determine if a software project uses version control.
 - `versioning_standards_use` — This indicator aims to determine if the version (or versions) of a software tool follows an established community convention like semantic versioning (SemVer) or calendar versioning (CalVer).
 
-*Note: the descriptions above are copied verbatim from `quality_indicators.yml` (with a few obvious source typos corrected). The file changes over time — if the user supplies an updated version, regenerate this list from it: one bullet per entry, slug taken from `abbreviation`, text taken from `description`, alphabetical by slug.*
+*Note: the descriptions above are copied verbatim from `quality_indicators.yml` (with a few obvious source typos corrected). The file changes over time — if the user supplies an updated version, regenerate this list from it: one bullet per entry, slug taken from `abbreviation`, text taken from `description`, alphabetical by slug. Last checked against repository commit 83b3ce8 (17 December 2026). The slug `has_ci-tests`, with a hyphen, is stale: use `has_ci_tests`.*
 
 ---
 
@@ -222,7 +267,9 @@ When asked to generate metadata for a task page:
 
 8. **Choose `keywords`** — include the core topic term(s), tool names or standards covered, and any synonyms likely to be used in search. Check keywords used on related pages and reuse where appropriate.
 
-9. **Output the complete metadata block**, delimited by `---`, ready to be placed at the top of the page file.
+9. **Select `stages` and `roles`** — use only the ids listed in the field guidance, and choose those where a reader would act on the page's guidance.
+
+10. **Output the complete metadata block**, delimited by `---`, ready to be placed at the top of the page file.
 
 ---
 
@@ -233,5 +280,6 @@ When asked to generate metadata for a task page:
 - **Putting descriptions instead of slugs in `quality_indicators`** — the field takes the slug (e.g. `software_has_license`), never the indicator's descriptive text.
 - **Title as a question** — the `title` field should be a noun phrase, not the second-person question used in the Task heading.
 - **description in second person** — the `description` field is used in tile views and should be in third person, unlike the page body.
+- **Leaving out `stages` or `roles`, or inventing ids for them** — every live task page has both fields, and only the listed ids work with the Tasks page filters.
 - **Keywords with capital letters** — all keywords should be lowercase.
 - **Splitting metadata values by sentence** — the content one-sentence-per-line rule does not apply to front matter; keep one key per line and do not break a value (e.g. `description`) across lines by sentence.
